@@ -2,22 +2,41 @@ export function Container({ className = "", children }) {
   return <div className={`mx-auto w-full max-w-page px-5 sm:px-8 ${className}`}>{children}</div>;
 }
 
-export function Section({ id, tone = "paper", className = "", children, ...rest }) {
-  const tones = { paper: "bg-paper", mist: "bg-mist", navy: "bg-navy text-paper", scrub: "bg-scrub-deep text-paper" };
+const tones = {
+  white: "bg-white text-carbon",
+  ground: "bg-ground text-carbon",
+  forest: "on-forest bg-forest text-white",
+};
+
+// Forest bands carry a hatched strip on their top and bottom edge, as in the reference.
+export function Section({ id, tone = "white", className = "", inner = "", children, ...rest }) {
+  const forest = tone === "forest";
   return (
-    <section id={id} className={`${tones[tone]} py-20 md:py-28 ${className}`} {...rest}>
-      <Container>{children}</Container>
+    <section id={id} className={`relative ${tones[tone]} ${forest ? "py-24 md:py-32" : "py-20 md:py-28"} ${className}`} {...rest}>
+      {forest && <div className="hatch absolute inset-x-0 top-0 h-7" aria-hidden="true" />}
+      <Container className={inner}>{children}</Container>
+      {forest && <div className="hatch absolute inset-x-0 bottom-0 h-7" aria-hidden="true" />}
     </section>
   );
 }
 
-export function SectionHeader({ title, lead, id, className = "", dark = false }) {
+export function SectionTitle({ id, children, className = "" }) {
+  return (
+    <h2 id={id} data-reveal className={`text-[2rem] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[2.875rem] ${className}`}>
+      {children}
+    </h2>
+  );
+}
+
+export function SectionHeader({ title, lead, id, className = "", leadClass = "text-carbon-2" }) {
   return (
     <div className={`max-w-3xl ${className}`}>
-      <h2 id={id} className={`text-3xl font-semibold leading-[1.1] tracking-tight md:text-[2.75rem] ${dark ? "text-paper" : "text-ink"}`}>
-        {title}
-      </h2>
-      {lead && <p className={`mt-4 text-lg leading-relaxed ${dark ? "text-line" : "text-ink-2"}`}>{lead}</p>}
+      <SectionTitle id={id}>{title}</SectionTitle>
+      {lead && (
+        <p data-reveal style={{ "--i": 1 }} className={`mt-5 max-w-xl text-[1.0625rem] leading-relaxed ${leadClass}`}>
+          {lead}
+        </p>
+      )}
     </div>
   );
 }

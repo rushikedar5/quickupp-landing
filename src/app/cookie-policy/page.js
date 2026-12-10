@@ -8,5 +8,5 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <LegalPage title="Cookie Policy" doc={legal.cookies} />;
+  return <LegalPage title="Cookie Policy" doc={legal.cookies} path="/cookie-policy" />;
 }

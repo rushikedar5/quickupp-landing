@@ -1,26 +1,22 @@
-import Icon from "../ui/Icon";
 import { ButtonLink } from "../ui/Button";
-import { Section } from "../ui/Section";
+import { Container } from "../ui/Section";
+import AuditBadge from "../ui/AuditBadge";
 import { finalCta } from "@/content/site";
 
 export default function FinalCta() {
   return (
-    <Section tone="scrub" aria-labelledby="final-title" className="!py-20 md:!py-24">
-      <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-20">
-        <div className="max-w-3xl">
-          <h2 id="final-title" className="text-3xl font-semibold leading-[1.1] tracking-tight text-paper md:text-[2.75rem]">{finalCta.title}</h2>
-          <p className="mt-5 text-lg leading-relaxed text-mist">{finalCta.lead}</p>
-          <ul className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-8">
-            {finalCta.proof.map((p) => (
-              <li key={p} className="flex items-center gap-2.5 font-semibold text-paper">
-                <Icon name="check" size={20} strokeWidth={2.4} className="text-marigold" />
-                {p}
-              </li>
-            ))}
-          </ul>
+    <section aria-labelledby="final-title" className="bg-white pb-20 md:pb-28">
+      <Container>
+        <div data-reveal className="relative rounded-[28px] rounded-tr-[96px] bg-lime px-7 py-12 text-forest-deep sm:px-12 md:py-16 lg:px-16">
+          <h2 id="final-title" className="max-w-[18ch] text-[2.25rem] font-bold leading-[1.04] tracking-[-0.035em] md:text-[3.5rem]">{finalCta.title}</h2>
+          <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-forest-deep/80">{finalCta.lead}</p>
+          <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <ButtonLink href="#audit">{finalCta.cta}</ButtonLink>
+            <p className="text-[0.9375rem] font-semibold">{finalCta.proof.join(" · ")}</p>
+          </div>
+          <AuditBadge id="final-badge" size={148} className="absolute right-10 top-10 hidden lg:block" />
         </div>
-        <ButtonLink href="#audit" variant="onDark" className="shrink-0 self-start lg:self-center">{finalCta.cta}</ButtonLink>
-      </div>
-    </Section>
+      </Container>
+    </section>
   );
 }

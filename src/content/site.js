@@ -17,9 +17,55 @@ export const secondaryCta = "Schedule a strategy call";
 
 export const hero = {
   positioning: "Healthcare digital growth partner",
-  title: "Helping hospitals and clinics attract more qualified patient enquiries.",
+  title: "Helping hospitals and clinics attract more qualified patient enquiries",
   lead: "Strategic Google Ads, SEO and digital marketing solutions designed to help healthcare businesses improve online visibility, attract relevant patient enquiries and grow sustainably.",
+  // Phrases emphasised on the page; each must appear verbatim in the text above.
+  titleHighlight: "qualified patient enquiries",
+  leadHighlights: ["Google Ads, SEO", "relevant patient enquiries"],
   trustLine: "Trusted by hospitals, speciality clinics, diagnostic centres and healthcare professionals.",
+  proof: [
+    { figure: "5+", label: "Years experience" },
+    { figure: "100+", label: "Healthcare clients" },
+  ],
+};
+
+// Illustrative only: one patient enquiry followed from search to visit. Not client data.
+export const exampleJourney = {
+  query: "ivf centre near me",
+  search: {
+    step: "01",
+    when: "Tue, 9:38 pm",
+    caption: "A patient in Pune searches after work",
+    adTitle: "Your hospital · IVF consultations in Pune",
+    adText: "Book a consultation with senior fertility specialists. Weekend slots available.",
+    actions: ["Book a consultation"],
+  },
+  capture: {
+    step: "02",
+    when: "9:41 pm",
+    title: "It reaches your front desk in seconds",
+    alert: "New enquiry · IVF consultation",
+    alertMeta: "via Google Ads · WhatsApp reply sent",
+  },
+  record: {
+    step: "03",
+    title: "Followed until it’s a booking",
+    patient: "IVF consultation",
+    source: "Google Ads",
+    events: [
+      { when: "Tue 9:41 pm", what: "Form sent from your landing page", status: "logged" },
+      { when: "Wed 10:05 am", what: "Front desk calls back", status: "called" },
+      { when: "Wed 10:12 am", what: "Booked for Saturday, 11:00 am", status: "booked" },
+      { when: "Sat 11:00 am", what: "Patient attends the consultation", status: "booked" },
+    ],
+    note: "Illustrative example, not client data",
+  },
+  report: {
+    step: "04",
+    when: "Month end",
+    title: "See which search brought them in, and what it cost",
+    path: ["Search", "Ad", "Enquiry", "Visit"],
+  },
 };
 
 export const trustStats = [
@@ -45,7 +91,7 @@ export const problems = {
 };
 
 export const solutions = {
-  title: "Everything your hospital needs to grow digitally.",
+  title: "Everything your hospital needs to grow digitally",
   lead: "An integrated approach to improve visibility, attract relevant enquiries and build long-term digital authority.",
   items: [
     { icon: "target", title: "Google Ads and performance marketing", text: "Reach people actively searching for your treatments, specialities and healthcare services." },
@@ -59,14 +105,14 @@ export const solutions = {
 };
 
 export const specialities = {
-  title: "Specialized digital marketing for healthcare businesses.",
+  title: "Specialized digital marketing for healthcare businesses",
   lead: "We understand that every healthcare speciality has different patient acquisition requirements.",
   items: ["Multi-speciality hospitals", "Dental clinics", "Dermatology clinics", "IVF and fertility centres", "Eye hospitals", "Diagnostic centres"],
   note: "Also serving orthopaedic clinics, speciality hospitals and independent healthcare professionals.",
 };
 
 export const approach = {
-  title: "More than advertising. A complete patient acquisition strategy.",
+  title: "More than advertising. A complete patient acquisition strategy",
   lead: "We focus on the complete digital journey, from the moment a prospective patient searches online to when they enquire about an appointment.",
   steps: [
     { title: "Research and healthcare growth audit", text: "Understand your current digital presence, competitors and growth opportunities." },
@@ -79,7 +125,7 @@ export const approach = {
 
 export const whyUs = {
   kicker: "Why Quickupp Softech?",
-  title: "A healthcare growth partner that understands your business.",
+  title: "A healthcare growth partner that understands your business",
   items: [
     { title: "Healthcare marketing experience", text: "5+ years of experience in healthcare marketing." },
     { title: "Industry trust", text: "Trusted by 100+ hospitals and clinics." },
@@ -91,7 +137,7 @@ export const whyUs = {
 };
 
 export const clients = {
-  title: "Trusted by healthcare businesses. Driven by growth.",
+  title: "Trusted by healthcare businesses. Driven by growth",
   lead: "We partner with hospitals, speciality clinics and healthcare professionals to strengthen their digital presence and build sustainable patient acquisition systems.",
   categories: [
     { title: "Hospitals", text: "Multi-speciality and speciality hospitals" },
@@ -99,8 +145,15 @@ export const clients = {
     { title: "Speciality clinics", text: "Dermatology, IVF and other specialities" },
     { title: "Diagnostic centres", text: "Diagnostics and healthcare services" },
   ],
-  // Replace with real client logos (the document recommends a 4–5 per row logo grid).
-  logoSlots: 10,
+  // PLACEHOLDER logos (stock/template artwork supplied for layout): replace with real client logos before launch.
+  logos: [
+    { name: "Greenleaf Clinic", src: "/logos/logo-leaf-cross.png" },
+    { name: "Health Care Primary Hospital", src: "/logos/logo-drop-cross.png" },
+    { name: "Caduceus Medical Centre", src: "/logos/logo-caduceus.png" },
+    { name: "Remington Multispeciality Hospital", src: "/logos/logo-tower.png" },
+    { name: "Orbit Health", src: "/logos/logo-orbit-cross.png" },
+    { name: "Family Heart Clinic", src: "/logos/logo-family-heart.png" },
+  ],
   nextPartner: "Want to be our next healthcare growth partner?",
 };
 
@@ -125,7 +178,7 @@ export const faqs = [
 ];
 
 export const finalCta = {
-  title: "Your next stage of healthcare growth starts here.",
+  title: "Your next stage of healthcare growth starts here",
   lead: "Partner with Quickupp Softech for strategic healthcare marketing, technology and measurable growth.",
   proof: ["5+ years healthcare marketing experience", "100+ hospitals and clinics trusted"],
   cta: "Talk to our healthcare growth team",

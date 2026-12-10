@@ -5,29 +5,30 @@ import CookieSettingsButton from "../CookieSettingsButton";
 import { company } from "@/content/site";
 
 export default function Footer() {
+  const link = "transition-colors hover:text-white";
   return (
-    <footer className="bg-navy pb-28 pt-14 text-line md:pb-10">
+    <footer className="on-forest bg-forest-deep pb-28 pt-16 text-white/70 md:pb-10">
       <Container>
-        <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-[1.2fr_1fr_1fr]">
+        <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-[1.3fr_1fr_1fr]">
           <div>
             <Logo dark />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed">Strategic healthcare marketing, technology and measurable growth.</p>
+            <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed">Strategic healthcare marketing, technology and measurable growth.</p>
           </div>
-          <div className="text-sm">
-            <p className="font-semibold text-paper">Contact</p>
-            <ul className="mt-3 space-y-2">
-              <li><a href={company.phoneHref} className="hover:text-paper">{company.phone}</a></li>
-              <li><a href={`mailto:${company.email}`} className="hover:text-paper">{company.email}</a></li>
-              <li className="leading-relaxed">{company.address}</li>
+          <div className="text-[0.9375rem]">
+            <p className="font-semibold text-white">Contact</p>
+            <ul className="mt-4 space-y-2.5">
+              <li><a href={company.phoneHref} className={`tnum ${link}`}>{company.phone}</a></li>
+              <li><a href={`mailto:${company.email}`} className={link}>{company.email}</a></li>
+              <li className="max-w-[18rem] leading-relaxed">{company.address}</li>
             </ul>
           </div>
-          <div className="text-sm">
-            <p className="font-semibold text-paper">Legal</p>
-            <ul className="mt-3 space-y-2">
-              <li><Link href="/privacy-policy" className="hover:text-paper">Privacy policy</Link></li>
-              <li><Link href="/terms" className="hover:text-paper">Terms and conditions</Link></li>
-              <li><Link href="/cookie-policy" className="hover:text-paper">Cookie policy</Link></li>
-              <li><CookieSettingsButton className="hover:text-paper" /></li>
+          <div className="text-[0.9375rem]">
+            <p className="font-semibold text-white">Legal</p>
+            <ul className="mt-4 space-y-2.5">
+              <li><Link href="/privacy-policy" className={link}>Privacy policy</Link></li>
+              <li><Link href="/terms" className={link}>Terms and conditions</Link></li>
+              <li><Link href="/cookie-policy" className={link}>Cookie policy</Link></li>
+              <li><CookieSettingsButton className={link} /></li>
             </ul>
           </div>
         </div>
