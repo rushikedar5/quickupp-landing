@@ -1,10 +1,11 @@
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/manrope";
 import "./globals.css";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { consentDefaultsScript } from "@/lib/consent";
 import CookieConsent from "@/components/CookieConsent";
 import AttributionCapture from "@/components/AttributionCapture";
+import RouteScrollTop from "@/components/RouteScrollTop";
+import AdminTabLock from "@/components/AdminTabLock";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.quickuppsoftech.com";
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
@@ -29,12 +30,12 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#10243B",
+  themeColor: "#1e3d33",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" data-scroll-behavior="smooth">
       <head>
         {/* Google Consent Mode v2 defaults: must run before GTM loads */}
         <script dangerouslySetInnerHTML={{ __html: consentDefaultsScript }} />
@@ -42,6 +43,8 @@ export default function RootLayout({ children }) {
       {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <body>
         {children}
+        <RouteScrollTop />
+        <AdminTabLock />
         <AttributionCapture />
         <CookieConsent />
       </body>

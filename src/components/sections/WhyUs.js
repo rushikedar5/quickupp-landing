@@ -1,22 +1,30 @@
-import { Section } from "../ui/Section";
+import { Section, SectionTitle } from "../ui/Section";
+import AuditBadge from "../ui/AuditBadge";
+import Node from "../ui/Node";
 import { whyUs } from "@/content/site";
 
 export default function WhyUs() {
   return (
-    <Section tone="navy" aria-labelledby="why-title">
-      <div className="grid gap-12 lg:grid-cols-[400px_1fr] lg:gap-20">
-        <div>
-          <p className="font-semibold text-marigold">{whyUs.kicker}</p>
-          <h2 id="why-title" className="mt-5 text-3xl font-semibold leading-[1.1] tracking-tight text-paper md:text-[2.75rem]">{whyUs.title}</h2>
+    <Section aria-labelledby="why-title">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
+        <div className="flex flex-col items-start gap-10 lg:sticky lg:top-28 lg:self-start">
+          <SectionTitle id="why-title">
+            <span className="sr-only">{whyUs.kicker} </span>
+            {whyUs.title}
+          </SectionTitle>
+          <AuditBadge id="why-badge" size={124} />
         </div>
-        <ul className="grid gap-10 sm:grid-cols-2">
-          {whyUs.items.map((item) => (
-            <li key={item.title} className="border-l-[3px] border-scrub pl-5">
-              <h3 className="text-[1.375rem] font-semibold leading-snug tracking-tight text-paper">{item.title}</h3>
-              <p className="mt-2 leading-relaxed text-line">{item.text}</p>
-            </li>
+        <dl className="grid border-t border-carbon/12 sm:grid-cols-2 sm:gap-x-10">
+          {whyUs.items.map((item, i) => (
+            <div key={item.title} data-reveal style={{ "--i": i % 2 }} className="group flex gap-4 border-b border-carbon/12 py-6">
+              <Node className="mt-1 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-125" />
+              <div>
+                <dt className="text-[1.1875rem] font-bold leading-snug tracking-[-0.02em]">{item.title}</dt>
+                <dd className="mt-2 leading-relaxed text-carbon-2">{item.text}</dd>
+              </div>
+            </div>
           ))}
-        </ul>
+        </dl>
       </div>
     </Section>
   );

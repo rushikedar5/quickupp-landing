@@ -12,6 +12,7 @@ import Faq from "@/components/sections/Faq";
 import FinalCta from "@/components/sections/FinalCta";
 import Footer from "@/components/sections/Footer";
 import MobileCtaBar from "@/components/sections/MobileCtaBar";
+import RevealObserver from "@/components/motion/RevealObserver";
 import { company, faqs } from "@/content/site";
 
 // Structured data: lets Google show the FAQs and business details in search results
@@ -54,6 +55,7 @@ export default function Home() {
       </main>
       <Footer />
       <MobileCtaBar />
+      <RevealObserver />
     </>
   );
 }

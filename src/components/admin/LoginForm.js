@@ -32,12 +32,13 @@ export default function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-4">
       <div>
-        <label htmlFor="password" className="mb-2 block text-sm font-medium">Password</label>
-        <input id="password" name="password" type="password" required autoComplete="current-password"
-          className="w-full rounded-lg border-[1.5px] border-line px-4 py-3 outline-none focus:border-scrub" />
+        <label htmlFor="password" className="mb-1 block text-[0.8125rem] font-semibold text-carbon-2">Password</label>
+        <input id="password" name="password" type="password" required autoComplete="current-password" autoFocus
+          aria-invalid={error ? "true" : "false"} aria-describedby={error ? "login-error" : undefined}
+          className="w-full rounded-xl border border-transparent bg-ground px-3.5 py-3 text-base outline-none transition-[border-color,box-shadow,background-color] hover:border-carbon/15 focus:border-forest focus:bg-white focus:shadow-[0_0_0_3px_rgb(197_242_29/0.45)] aria-[invalid=true]:border-danger" />
       </div>
-      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
-      <Button type="submit" disabled={pending}>{pending ? "Signing in…" : "Sign in"}</Button>
+      {error && <p id="login-error" role="alert" className="text-[0.8125rem] text-danger">{error}</p>}
+      <Button type="submit" disabled={pending} className="mt-1 w-full">{pending ? "Signing in…" : "Sign in"}</Button>
     </form>
   );
 }

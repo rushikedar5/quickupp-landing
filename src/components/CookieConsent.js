@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "./ui/Button";
 import { CONSENT_CHANGED_EVENT, CONSENT_KEY, OPEN_SETTINGS_EVENT, readConsent, saveConsent } from "@/lib/consent";
 
@@ -32,6 +33,8 @@ export default function CookieConsent() {
   const [customising, setCustomising] = useState(false);
   const [prefs, setPrefs] = useState({ analytics: false, advertising: false });
   const panelRef = useRef(null);
+  // The admin area is for the team, not site visitors: no consent banner there
+  const inAdmin = usePathname()?.startsWith("/admin");
 
   useEffect(() => {
     const open = () => {
@@ -48,7 +51,7 @@ export default function CookieConsent() {
     if (settingsOpen) panelRef.current?.focus();
   }, [settingsOpen]);
 
-  const visible = settingsOpen || (stored === "none" && !dismissed);
+  const visible = !inAdmin && (settingsOpen || (stored === "none" && !dismissed));
   if (!visible) return null;
 
   function choose(value) {

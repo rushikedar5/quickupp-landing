@@ -1,30 +1,36 @@
-import Icon from "../ui/Icon";
-import { Section } from "../ui/Section";
+import { Section, SectionTitle } from "../ui/Section";
+import Node from "../ui/Node";
 import LeadForm from "./LeadForm";
 import { leadSection } from "@/content/site";
 
-// Sections 9 (lead generation CTA) and 10 (lead form) from the document, side by side.
+// Sections 9 (lead generation CTA) and 10 (lead form), side by side on the forest band.
 export default function LeadSection() {
   return (
-    <Section id="audit" tone="mist" aria-labelledby="audit-title">
-      <div className="grid items-start gap-12 lg:grid-cols-[460px_1fr] lg:gap-20">
-        <div className="flex flex-col gap-6 lg:pt-4">
-          <h2 id="audit-title" className="text-3xl font-semibold leading-[1.1] tracking-tight md:text-[2.75rem]">{leadSection.title}</h2>
-          <p className="text-lg leading-relaxed text-ink-2">{leadSection.lead}</p>
-          <div className="rounded-2xl bg-paper p-6">
-            <p className="font-display text-[1.375rem] font-semibold tracking-tight">{leadSection.offerTitle}</p>
-            <p className="mt-3 leading-relaxed text-ink-2">{leadSection.offerText}</p>
-            <ul className="mt-4 space-y-2.5">
-              {leadSection.assurances.map((a) => (
-                <li key={a} className="flex items-center gap-2.5 font-semibold">
-                  <Icon name="check" size={20} strokeWidth={2.4} className="text-scrub" />
-                  {a}
-                </li>
-              ))}
-            </ul>
+    <Section id="audit" tone="forest" aria-labelledby="audit-title">
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+        <div className="lg:sticky lg:top-28">
+          <SectionTitle id="audit-title">{leadSection.title}</SectionTitle>
+          <p data-reveal style={{ "--i": 1 }} className="mt-5 text-[1.0625rem] leading-relaxed text-forest-ink">
+            {leadSection.lead}
+          </p>
+
+          <div data-reveal style={{ "--i": 2 }} className="mt-10 rounded-[22px] bg-forest-2 p-7">
+            <div>
+              <p className="text-[1.25rem] font-bold leading-snug tracking-[-0.02em] text-lime">{leadSection.offerTitle}</p>
+              <p className="mt-3 leading-relaxed text-forest-ink">{leadSection.offerText}</p>
+              <ul className="mt-5 space-y-3 border-t border-forest-line pt-5">
+                {leadSection.assurances.map((a) => (
+                  <li key={a} className="flex items-center gap-3 font-semibold">
+                    <Node tone="forest" size={14} />
+                    {a}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-        <div className="rounded-[20px] bg-paper p-6 shadow-[0_24px_48px_-12px_rgba(16,36,59,0.08)] sm:p-10">
+
+        <div data-reveal style={{ "--i": 1 }} className="rounded-[22px] bg-white p-5 text-carbon sm:p-8">
           <LeadForm />
         </div>
       </div>

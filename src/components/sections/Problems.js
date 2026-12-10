@@ -1,26 +1,41 @@
-import Icon from "../ui/Icon";
 import { ButtonLink } from "../ui/Button";
-import { Section } from "../ui/Section";
+import { Section, SectionTitle } from "../ui/Section";
 import { problems } from "@/content/site";
+
+function Cross() {
+  return (
+    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-ground transition-[background-color,transform] duration-300 ease-[var(--ease-out-expo)] group-hover:rotate-90 group-hover:bg-lime" aria-hidden="true">
+      <svg width="10" height="10" viewBox="0 0 10 10">
+        <path d="m1.5 1.5 7 7m0-7-7 7" stroke="var(--color-carbon)" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    </span>
+  );
+}
 
 export default function Problems() {
   return (
-    <Section aria-labelledby="problems-title">
-      <div className="grid gap-12 lg:grid-cols-[460px_1fr] lg:gap-20">
-        <div className="flex flex-col items-start gap-6">
-          <h2 id="problems-title" className="text-3xl font-semibold leading-[1.1] tracking-tight md:text-[2.75rem]">{problems.title}</h2>
-          <p className="text-lg leading-relaxed text-ink-2">{problems.lead}</p>
-          <p className="border-l-4 border-marigold pl-5 font-display text-[1.375rem] font-semibold leading-snug">{problems.statement}</p>
-          <ButtonLink href="#audit">{problems.cta}</ButtonLink>
-        </div>
-        <ul className="border-t border-line">
-          {problems.items.map((item) => (
-            <li key={item} className="flex items-center gap-4 border-b border-line py-5 text-lg">
-              <Icon name="alert" className="shrink-0 text-[#e0a22a]" />
-              {item}
-            </li>
-          ))}
-        </ul>
+    <Section tone="ground" aria-labelledby="problems-title">
+      <div className="mx-auto max-w-3xl text-center">
+        <SectionTitle id="problems-title">{problems.title}</SectionTitle>
+        <p data-reveal style={{ "--i": 1 }} className="mx-auto mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-carbon-2">{problems.lead}</p>
+      </div>
+
+      <ul className="mt-14 grid gap-3 md:grid-cols-2 md:gap-4">
+        {problems.items.map((item, i) => (
+          <li
+            key={item}
+            data-reveal
+            style={{ "--i": i }}
+            className="group flex items-start gap-4 rounded-2xl bg-white px-5 py-5 transition-shadow duration-300 hover:shadow-[0_14px_30px_-18px_rgb(21_32_27/0.35)] text-[1.0625rem] font-medium leading-snug md:px-6">
+            <Cross />
+            <span className="pt-0.5">{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div data-reveal className="mt-10 flex flex-col gap-6 rounded-[22px] bg-forest p-7 text-white sm:p-9 md:flex-row md:items-center md:justify-between md:gap-12">
+        <p className="max-w-xl text-[1.375rem] font-semibold leading-snug tracking-[-0.02em] md:text-[1.625rem]">{problems.statement}</p>
+        <ButtonLink href="#audit" variant="onDark" className="w-full justify-between md:w-auto md:self-center">{problems.cta}</ButtonLink>
       </div>
     </Section>
   );
