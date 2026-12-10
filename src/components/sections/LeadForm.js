@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import Icon from "../ui/Icon";
 import { Button } from "../ui/Button";
-import { leadSchema, CLINIC_TYPES, INTERESTS, BUDGETS } from "@/lib/leadSchema";
+import { leadSchema, CLINIC_TYPES, INTERESTS, BUDGETS, LIMITS, sanitize } from "@/lib/leadSchema";
 import { getAttribution, trackLeadConversion } from "@/lib/tracking";
 import { company, leadSection } from "@/content/site";
 
@@ -22,21 +22,46 @@ function FieldError({ id, message }) {
   );
 }
 
-function TextField({ id, label, error, register, ...rest }) {
+// Wraps a register() result so each keystroke or paste is cleaned before the form sees it
+// (e.g. digits only for phone). The schema still validates on submit and on the server.
+function withSanitizer(registration, clean) {
+  return {
+    ...registration,
+    onChange: (e) => {
+      const next = clean(e.target.value);
+      if (next !== e.target.value) e.target.value = next;
+      return registration.onChange(e);
+    },
+  };
+}
+
+function TextField({ id, label, error, register, prefix, ...rest }) {
+  const input = (
+    <input
+      id={id}
+      className={`${inputCls} ${prefix ? "pl-12" : ""} ${error ? "border-danger" : "border-transparent"}`}
+      aria-invalid={error ? "true" : "false"}
+      aria-describedby={error ? `${id}-error` : undefined}
+      aria-required="true"
+      {...register}
+      {...rest}
+    />
+  );
   return (
     <div>
       <label htmlFor={id} className="mb-1 block text-[0.8125rem] font-semibold text-carbon-2">
         {label} <span aria-hidden="true">*</span>
       </label>
-      <input
-        id={id}
-        className={`${inputCls} ${error ? "border-danger" : "border-transparent"}`}
-        aria-invalid={error ? "true" : "false"}
-        aria-describedby={error ? `${id}-error` : undefined}
-        aria-required="true"
-        {...register}
-        {...rest}
-      />
+      {prefix ? (
+        <div className="relative">
+          <span aria-hidden="true" className="tnum pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-base text-carbon-2 sm:text-[0.9375rem]">
+            {prefix}
+          </span>
+          {input}
+        </div>
+      ) : (
+        input
+      )}
       <FieldError id={`${id}-error`} message={error} />
     </div>
   );
@@ -150,8 +175,28 @@ export default function LeadForm() {
       </div>
 
       <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-x-3">
-        <TextField id="fullName" label="Full name" autoComplete="name" placeholder="Dr. Ananya Rao" register={register("fullName")} error={errors.fullName?.message} />
-        <TextField id="phone" label="Phone number" type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" register={register("phone")} error={errors.phone?.message} />
+        <TextField
+          id="fullName"
+          label="Full name"
+          autoComplete="name"
+          placeholder="Dr. Ananya Rao"
+          minLength={LIMITS.fullName.min}
+          maxLength={LIMITS.fullName.max}
+          register={withSanitizer(register("fullName"), sanitize.fullName)}
+          error={errors.fullName?.message}
+        />
+        <TextField
+          id="phone"
+          label="Mobile number"
+          type="tel"
+          inputMode="numeric"
+          autoComplete="tel-national"
+          placeholder="9876543210"
+          prefix="+91"
+          aria-label="Mobile number, 10 digits, India +91"
+          register={withSanitizer(register("phone"), sanitize.phone)}
+          error={errors.phone?.message}
+        />
 
         <div>
           <label htmlFor="clinicType" className="mb-1 block text-[0.8125rem] font-semibold text-carbon-2">
@@ -180,7 +225,16 @@ export default function LeadForm() {
           <FieldError id="clinicType-error" message={errors.clinicType?.message} />
         </div>
 
-        <TextField id="city" label="City / location" autoComplete="address-level2" placeholder="Pune" register={register("city")} error={errors.city?.message} />
+        <TextField
+          id="city"
+          label="City / location"
+          autoComplete="address-level2"
+          placeholder="Pune"
+          minLength={LIMITS.city.min}
+          maxLength={LIMITS.city.max}
+          register={withSanitizer(register("city"), sanitize.city)}
+          error={errors.city?.message}
+        />
       </div>
 
       <ChipGroup name="interestedIn" legend="Interested in" options={INTERESTS} register={register} error={errors.interestedIn?.message} />
