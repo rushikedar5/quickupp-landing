@@ -1,7 +1,10 @@
+import Image from "next/image";
 import { Section, SectionTitle } from "../ui/Section";
 import Node from "../ui/Node";
 import { specialities } from "@/content/site";
+import { specialityPhotos } from "@/content/photos";
 
+// One photo card per speciality, so a clinic owner can spot their own kind of practice at a glance.
 export default function Specialities() {
   return (
     <Section aria-labelledby="specialities-title">
@@ -11,13 +14,30 @@ export default function Specialities() {
           {specialities.lead}
         </p>
       </div>
-      <ul className="mt-12 grid border-t border-carbon/12 sm:grid-cols-2 lg:grid-cols-3">
-        {specialities.items.map((item, i) => (
-          <li key={item} data-reveal style={{ "--i": i }} className="group flex items-center justify-between gap-4 border-b border-carbon/12 py-7 sm:odd:pr-8 lg:px-0 lg:[&:not(:nth-child(3n+1))]:pl-8 lg:[&:not(:nth-child(3n))]:border-r lg:[&:not(:nth-child(3n))]:pr-8">
-            <span className="text-[1.375rem] font-bold tracking-[-0.025em] transition-[transform,color] duration-300 ease-[var(--ease-out-expo)] group-hover:translate-x-1.5 group-hover:text-forest md:text-[1.5rem]">{item}</span>
-            <Node className="scale-50 opacity-0 transition-[opacity,transform] duration-300 ease-[var(--ease-out-expo)] group-hover:scale-100 group-hover:opacity-100" />
-          </li>
-        ))}
+      <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        {specialities.items.map((item, i) => {
+          const photo = specialityPhotos[item];
+          return (
+            <li key={item} data-reveal style={{ "--i": i % 3 }} className="group">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-ground sm:rounded-[22px]">
+                {photo && (
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    placeholder="blur"
+                    sizes="(min-width: 1024px) 30vw, 50vw"
+                    className="object-cover transition-[scale] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-105 motion-reduce:transition-none"
+                  />
+                )}
+              </div>
+              <div className="mt-3 flex items-center justify-between gap-3">
+                <span className="text-[1rem] font-bold leading-snug tracking-[-0.02em] transition-colors duration-300 group-hover:text-forest sm:text-[1.25rem]">{item}</span>
+                <Node className="hidden shrink-0 scale-50 opacity-0 transition-[opacity,transform] duration-300 ease-[var(--ease-out-expo)] group-hover:scale-100 group-hover:opacity-100 sm:block" />
+              </div>
+            </li>
+          );
+        })}
       </ul>
       <p className="mt-8 text-carbon-2">{specialities.note}</p>
     </Section>

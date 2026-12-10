@@ -1,7 +1,9 @@
+import Image from "next/image";
 import { Section, SectionTitle } from "../ui/Section";
 import AuditBadge from "../ui/AuditBadge";
 import Node from "../ui/Node";
 import { whyUs } from "@/content/site";
+import { photos } from "@/content/photos";
 
 export default function WhyUs() {
   return (
@@ -12,7 +14,12 @@ export default function WhyUs() {
             <span className="sr-only">{whyUs.kicker} </span>
             {whyUs.title}
           </SectionTitle>
-          <AuditBadge id="why-badge" size={124} />
+          <div data-reveal className="relative w-full">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] rounded-bl-[64px] lg:aspect-[4/3]">
+              <Image src={photos.whyUs.src} alt={photos.whyUs.alt} fill placeholder="blur" sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover" />
+            </div>
+            <AuditBadge id="why-badge" size={124} className="absolute -bottom-8 -right-4 hidden md:block lg:-right-8" />
+          </div>
         </div>
         <dl className="grid border-t border-carbon/12 sm:grid-cols-2 sm:gap-x-10">
           {whyUs.items.map((item, i) => (

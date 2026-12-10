@@ -102,26 +102,6 @@
     transform: translateY(12px);
   }
 }
-/* The "tap" on the ad's call to action, played once */
-.tap::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 9999px;
-  border: 2px solid var(--color-lime-deep);
-  opacity: 0;
-  animation: tap 900ms var(--ease-out-expo) 900ms both;
-}
-@keyframes tap {
-  0% {
-    opacity: 0.9;
-    transform: scale(0.9);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.25);
-  }
-}
 
 /* Scroll reveal: only active once RevealObserver has run (html.rv), so no-JS shows everything */
 .rv [data-reveal] {
@@ -249,4 +229,74 @@ details:not([open]) .faq-icon-minus {
 }
 summary::-webkit-details-marker {
   display: none;
+}
+
+/* Service cards: all dark; pointing at a card turns it lime. */
+.service-card {
+  background-color: var(--color-forest-2);
+  color: var(--color-white);
+  transition: background-color 0.3s, color 0.3s;
+}
+.service-card .service-rule {
+  border-color: var(--color-forest-line);
+  transition: border-color 0.3s;
+}
+.service-card .service-text {
+  color: var(--color-forest-ink);
+  transition: color 0.3s;
+}
+.service-card:hover {
+  background-color: var(--color-lime);
+  color: var(--color-forest-deep);
+}
+.service-card:hover .service-rule {
+  border-color: color-mix(in oklab, var(--color-forest) 20%, transparent);
+}
+.service-card:hover .service-text {
+  color: color-mix(in oklab, var(--color-forest-deep) 80%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card .service-rule,
+  .service-card .service-text {
+    transition: none;
+  }
+}
+
+/* Hero cards: on pointer devices a card lifts when you point at it, and the enquiry card's
+   phone rings. Uses the individual translate/rotate properties so it never fights the .beat
+   entrance, which animates transform. */
+.tile {
+  transition: translate 500ms var(--ease-out-expo), box-shadow 500ms var(--ease-out-expo);
+}
+.tile-frame img {
+  transition: scale 1200ms var(--ease-out-expo);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile:hover {
+    translate: 0 -6px;
+    box-shadow: 0 26px 48px -20px rgb(22 46 39 / 0.45);
+  }
+  .tile:hover .tile-ring {
+    animation: ring 900ms ease-in-out infinite;
+  }
+  .tile-frame:hover img {
+    scale: 1.04;
+  }
+}
+@keyframes ring {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+  10%,
+  30%,
+  50% {
+    rotate: -14deg;
+  }
+  20%,
+  40% {
+    rotate: 14deg;
+  }
 }

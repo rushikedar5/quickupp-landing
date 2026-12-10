@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import Icon from "../ui/Icon";
@@ -12,6 +12,41 @@ import { company, leadSection } from "@/content/site";
 
 const inputCls =
   "w-full rounded-xl border bg-ground px-3.5 py-2.5 text-base text-carbon placeholder:text-carbon-3/70 outline-none transition-[border-color,box-shadow,background-color] hover:border-carbon/20 focus:border-forest focus:bg-white focus:shadow-[0_0_0_3px_rgb(197_242_29/0.45)] aria-[invalid=true]:border-danger sm:text-[0.9375rem]";
+
+// Native select drawn like the text inputs; the empty "Select…" state reads as a placeholder.
+const selectCls = "appearance-none pr-11 has-[option[value='']:checked]:text-carbon-3/70 [&_option]:text-carbon";
+
+// Labelled native dropdown registered with the form, styled like the text inputs.
+function SelectField({ id, label, placeholder, options, register, error, className = "" }) {
+  return (
+    <div className={className}>
+      <label htmlFor={id} className="mb-1 block text-[0.8125rem] font-semibold text-carbon-2">
+        {label} <span aria-hidden="true">*</span>
+      </label>
+      <div className="relative">
+        <select
+          id={id}
+          className={`${inputCls} ${selectCls} ${error ? "border-danger" : "border-transparent"}`}
+          aria-invalid={error ? "true" : "false"}
+          aria-describedby={error ? `${id}-error` : undefined}
+          aria-required="true"
+          {...register}
+        >
+          <option value="" disabled>
+            {placeholder}
+          </option>
+          {options.map((opt) => (
+            <option key={opt} value={opt}>
+              {opt}
+            </option>
+          ))}
+        </select>
+        <Icon name="chevronDown" size={18} strokeWidth={1.6} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-carbon-2" />
+      </div>
+      <FieldError id={`${id}-error`} message={error} />
+    </div>
+  );
+}
 
 function FieldError({ id, message }) {
   if (!message) return null;
@@ -91,6 +126,47 @@ function ChipGroup({ name, legend, options, register, error }) {
   );
 }
 
+// One choice, two presentations: chips from the sm breakpoint up, a compact dropdown on phones
+// (five stacked chips cost a whole screen of scrolling there). Both drive the same form field:
+// the radios are registered, and the dropdown writes into them with setValue.
+function ChoiceField({ name, legend, options, register, error, value, onPick }) {
+  const selectId = `${name}-select`;
+  return (
+    <>
+      <div className="hidden sm:block">
+        <ChipGroup name={name} legend={legend} options={options} register={register} error={error} />
+      </div>
+      <div className="sm:hidden">
+        <label htmlFor={selectId} className="mb-1 block text-[0.8125rem] font-semibold text-carbon-2">
+          {legend} <span aria-hidden="true">*</span>
+        </label>
+        <div className="relative">
+          <select
+            id={selectId}
+            value={value ?? ""}
+            onChange={(e) => onPick(name, e.target.value)}
+            className={`${inputCls} ${selectCls} ${error ? "border-danger" : "border-transparent"}`}
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={error ? `${selectId}-error` : undefined}
+            aria-required="true"
+          >
+            <option value="" disabled>
+              Select one
+            </option>
+            {options.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+          <Icon name="chevronDown" size={18} strokeWidth={1.6} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-carbon-2" />
+        </div>
+        <FieldError id={`${selectId}-error`} message={error} />
+      </div>
+    </>
+  );
+}
+
 export default function LeadForm() {
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [formError, setFormError] = useState("");
@@ -100,12 +176,17 @@ export default function LeadForm() {
     register,
     handleSubmit,
     setError,
+    setValue,
+    control,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(leadSchema),
     mode: "onTouched",
-    defaultValues: { fullName: "", phone: "", clinicType: "", city: "", website: "" },
+    defaultValues: { fullName: "", phone: "", clinicType: "", city: "", interestedIn: "", website: "" },
   });
+
+  const budget = useWatch({ control, name: "budget" });
+  const pick = (name, value) => setValue(name, value, { shouldValidate: true, shouldTouch: true, shouldDirty: true });
 
   useEffect(() => {
     if (status === "success") successRef.current?.focus();
@@ -166,12 +247,12 @@ export default function LeadForm() {
   const submitting = status === "submitting";
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate aria-labelledby="form-title" className="flex flex-col gap-5">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate aria-labelledby="form-title" className="flex flex-col gap-4 sm:gap-5">
       <div>
         <h3 id="form-title" className="text-[1.25rem] font-bold leading-tight tracking-[-0.02em] md:text-[1.375rem]">
           {leadSection.formTitle}
         </h3>
-        <p className="mt-1.5 text-[0.875rem] leading-relaxed text-carbon-3">{leadSection.formLead}</p>
+        <p className="mt-1.5 hidden text-[0.875rem] leading-relaxed text-carbon-3 sm:block">{leadSection.formLead}</p>
       </div>
 
       <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-x-3">
@@ -198,32 +279,14 @@ export default function LeadForm() {
           error={errors.phone?.message}
         />
 
-        <div>
-          <label htmlFor="clinicType" className="mb-1 block text-[0.8125rem] font-semibold text-carbon-2">
-            Hospital / clinic type <span aria-hidden="true">*</span>
-          </label>
-          <div className="relative">
-            <select
-              id="clinicType"
-              className={`${inputCls} appearance-none pr-11 ${errors.clinicType ? "border-danger" : "border-transparent"}`}
-              aria-invalid={errors.clinicType ? "true" : "false"}
-              aria-describedby={errors.clinicType ? "clinicType-error" : undefined}
-              aria-required="true"
-              {...register("clinicType")}
-            >
-              <option value="" disabled>
-                Select type
-              </option>
-              {CLINIC_TYPES.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-            <Icon name="chevronDown" size={18} strokeWidth={1.6} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-carbon-2" />
-          </div>
-          <FieldError id="clinicType-error" message={errors.clinicType?.message} />
-        </div>
+        <SelectField
+          id="clinicType"
+          label="Hospital / clinic type"
+          placeholder="Select type"
+          options={CLINIC_TYPES}
+          register={register("clinicType")}
+          error={errors.clinicType?.message}
+        />
 
         <TextField
           id="city"
@@ -235,10 +298,19 @@ export default function LeadForm() {
           register={withSanitizer(register("city"), sanitize.city)}
           error={errors.city?.message}
         />
+
+        <SelectField
+          id="interestedIn"
+          label="Interested in"
+          placeholder="Select a service"
+          options={INTERESTS}
+          register={register("interestedIn")}
+          error={errors.interestedIn?.message}
+          className="sm:col-span-2"
+        />
       </div>
 
-      <ChipGroup name="interestedIn" legend="Interested in" options={INTERESTS} register={register} error={errors.interestedIn?.message} />
-      <ChipGroup name="budget" legend="Monthly marketing budget" options={BUDGETS} register={register} error={errors.budget?.message} />
+      <ChoiceField name="budget" legend="Monthly marketing budget" options={BUDGETS} register={register} error={errors.budget?.message} value={budget} onPick={pick} />
 
       {/* Honeypot: hidden from people and screen readers; bots tend to fill every field */}
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">

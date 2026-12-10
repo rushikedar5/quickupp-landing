@@ -130,7 +130,7 @@ components:
 
 A confident agency system in deep forest and electric lime, set on a pale grey ground, that sells a healthcare mechanism rather than a mood. The page alternates white and ground sections with full-bleed forest bands; lime is the single electric note that marks the next action, the leading item, or the proof. Type is one family, Manrope, set bold and tight at display sizes and calm and roomy in running text, so the voice is sure of itself without shouting.
 
-Density is moderate: generous section padding, rounded tiles with one oversized corner, hairline rules between list rows. Proof is shown through clearly labelled example artifacts (a search ad, an enquiry register) rather than stock photography. The system's recurring signatures are the pill button with an arrow, the two-dot pip marker, the circular audit badge, the services ticker, and the hatched edge strips on forest bands.
+Density is moderate: generous section padding, rounded tiles with one oversized corner, hairline rules between list rows. Proof is shown through clearly labelled example artifacts (a search ad, an enquiry register). Real photography (Unsplash License, listed with credits in `src/content/photos.js`) places the page in hospitals and clinics: a large consultation photo in the hero with two floating example cards (enquiry in, booking made), one photo per speciality, a consultation in Why us. Hospital interiors also sit, tinted into the forest colour at 16 to 24% opacity, behind the forest bands. Photos sit in rounded tiles that keep the one-oversized-corner signature, served through `next/image` with blur placeholders. The system's recurring signatures are the pill button with an arrow, the two-dot pip marker, the circular audit badge, the services ticker, and the hatched edge strips on forest bands.
 
 The world was pinned by a user-supplied agency reference (forest + lime, pill buttons, rounded tiles, circular badge, ticker, stats row with two-dot dividers, forest services band with one lime card). Future surfaces follow that reference.
 
@@ -281,4 +281,4 @@ Numbered steps on a 3px forest track; each node is a 36px circle with a 3px lime
 - **Don't** put drop shadows on ordinary cards or buttons; shadows belong to example artifacts and the focus halo.
 - **Don't** add uppercase kickers or eyebrow labels above section titles.
 - **Don't** use square or slightly rounded buttons; every action is a pill.
-- **Don't** use stock doctor photography.
+- **Don't** use photos with visible hospital names, logos or signage, or posed thumbs-up and gallery-style stock shots. Prefer clinical settings and consultations that read as ordinary care.

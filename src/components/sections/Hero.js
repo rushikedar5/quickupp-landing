@@ -1,164 +1,66 @@
+import Image from "next/image";
 import { ButtonLink } from "../ui/Button";
 import { Container } from "../ui/Section";
 import Icon from "../ui/Icon";
 import { exampleJourney, hero, primaryCta, secondaryCta } from "@/content/site";
+import { photos } from "@/content/photos";
 
-// Status reads by shape as well as word: open ring, ring with bar, filled disc with tick.
-export function StatusMark({ status }) {
-  if (status === "booked")
-    return (
-      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className="shrink-0">
-        <circle cx="7" cy="7" r="6.5" fill="var(--color-forest)" />
-        <path d="m4.2 7.2 1.9 1.9 3.8-4" stroke="var(--color-lime)" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className="shrink-0">
-      <circle cx="7" cy="7" r="5.8" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      {status === "called" && <path d="M4.2 7h5.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />}
-    </svg>
-  );
-}
-
-const card = "rounded-[22px] bg-white shadow-[0_1px_2px_rgb(21_32_27/0.06),0_16px_32px_-20px_rgb(21_32_27/0.25)]";
-
-// Step number + time: the thread that reads the four tiles as one story.
-function Beat({ step, when, tone = "light" }) {
-  const chip = { light: "bg-ground text-carbon", lime: "bg-forest-deep text-lime", forest: "bg-lime text-forest-deep" }[tone];
-  const time = { light: "text-carbon-3", lime: "text-forest-deep/75", forest: "text-forest-ink" }[tone];
-  return (
-    <p className="flex items-center gap-2.5 text-[0.75rem] font-semibold">
-      <span className={`tnum rounded-full px-2 py-0.5 text-[0.6875rem] font-bold ${chip}`}>{step}</span>
-      <span className={`tnum ${time}`}>{when}</span>
-    </p>
-  );
-}
-
-// 01: the patient searches and taps the ad. The ad is a generic example, not a client.
-function SearchTile({ className = "" }) {
-  const s = exampleJourney.search;
-  return (
-    <div className={`beat flex-col ${className} ${card} rounded-tl-[64px] p-5 sm:p-6`} style={{ "--d": "100ms" }}>
-      <div className="sm:pl-8">
-        <Beat step={s.step} when={s.when} />
-      </div>
-      <p className="mt-2 text-[0.8125rem] leading-snug text-carbon-2 sm:pl-8">{s.caption}</p>
-      <div className="mt-3 flex items-center gap-2.5 rounded-full border border-carbon/12 px-3.5 py-2 text-[0.8125rem] text-carbon">
-        <Icon name="search" size={15} strokeWidth={1.8} className="shrink-0 text-carbon-3" />
-        <span className="truncate">{exampleJourney.query}</span>
-      </div>
-      <div className="mt-4">
-        <p className="text-[0.6875rem] font-bold text-carbon">Sponsored</p>
-        <p className="mt-1 text-[0.9375rem] font-semibold leading-snug text-[#1a4fa3]">{s.adTitle}</p>
-        <p className="mt-1.5 hidden text-[0.75rem] leading-relaxed text-carbon-2 sm:block">{s.adText}</p>
-        <ul className="mt-3 flex flex-wrap gap-1.5">
-          {s.actions.map((l, i) => (
-            <li
-              key={l}
-              className={`relative rounded-full px-2.5 py-1 text-[0.6875rem] font-medium ${
-                i === 0 ? "tap bg-[#1a4fa3] text-white" : "border border-carbon/12 text-[#1a4fa3]"
-              }`}
-            >
-              {l}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <p className="mt-4 border-t border-rule pt-3 text-[0.6875rem] text-carbon-3 sm:mt-auto sm:text-right">Example ad</p>
-    </div>
-  );
-}
-
-// 02: the enquiry lands, instantly.
-function CaptureTile({ className = "" }) {
+// Right side of the hero: a real consultation photo, with two floating example cards that
+// tell the story in brief: an enquiry arrives, and it becomes a booking.
+function HeroVisual() {
   const c = exampleJourney.capture;
+  const booked = exampleJourney.record.events.find((e) => e.status === "booked");
   return (
-    <div className={`beat flex flex-col justify-between gap-3 rounded-[22px] rounded-tr-[56px] bg-lime p-5 text-forest-deep ${className}`} style={{ "--d": "350ms" }}>
-      <Beat step={c.step} when={c.when} tone="lime" />
-      <div>
-        <p className="text-[1.125rem] font-bold leading-tight tracking-[-0.02em] sm:text-[1.1875rem]">{c.title}</p>
-        <div className="mt-3 flex items-start gap-2.5 rounded-2xl bg-white/70 px-3 py-2.5">
-          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-forest text-lime">
-            <Icon name="phone" size={12} strokeWidth={2} />
+    <figure className="relative mx-auto w-full max-w-[36rem] xl:mr-0">
+      <div className="beat tile-frame relative aspect-square overflow-hidden rounded-[28px] rounded-tr-[96px] bg-forest sm:aspect-[5/4] xl:aspect-[1/1.02]">
+        <Image
+          src={photos.hero.src}
+          alt={photos.hero.alt}
+          fill
+          preload
+          fetchPriority="high"
+          placeholder="blur"
+          sizes="(min-width: 1280px) 36rem, (min-width: 640px) 36rem, 100vw"
+          className="object-cover object-[72%_center]"
+        />
+      </div>
+
+      {/* Enquiry arrives: overlaps the photo's top-left edge */}
+      <div
+        className="beat tile absolute -left-2 top-5 w-[13rem] rounded-2xl bg-lime p-3 text-forest-deep shadow-[0_18px_40px_-20px_rgb(22_46_39/0.6)] sm:-left-8 sm:top-10 sm:w-[18.5rem] sm:p-4"
+        style={{ "--d": "450ms" }}
+      >
+        <p className="tnum text-[0.6875rem] font-semibold text-forest-deep/70">{c.when} · just now</p>
+        <div className="mt-2 flex items-start gap-2.5">
+          <span className="tile-ring grid size-8 shrink-0 place-items-center rounded-full bg-forest text-lime">
+            <Icon name="phone" size={14} strokeWidth={2} />
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-[0.8125rem] font-bold">{c.alert}</span>
-            <span className="block truncate text-[0.6875rem] text-forest-deep/75">{c.alertMeta}</span>
+            <span className="block text-[0.8125rem] font-bold leading-snug sm:text-[0.875rem]">{c.alert}</span>
+            <span className="mt-0.5 hidden text-[0.6875rem] text-forest-deep/75 sm:block">{c.alertMeta}</span>
           </span>
         </div>
       </div>
-    </div>
-  );
-}
 
-// 03: the same enquiry, followed to a visit. A timeline, not a list of strangers.
-function RecordTile({ className = "" }) {
-  const r = exampleJourney.record;
-  return (
-    <figure className={`beat flex flex-col ${card} p-5 sm:p-6 ${className}`} style={{ "--d": "600ms" }} aria-labelledby="record-title">
-      <Beat step={r.step} when="Tue to Sat" />
-      <figcaption className="mt-2 border-b border-rule pb-3">
-        <span id="record-title" className="block text-[0.9375rem] font-bold">{r.title}</span>
-        <span className="mt-1 block text-[0.75rem] leading-snug text-carbon-3">
-          From {r.source}: “{exampleJourney.query}”
-        </span>
-      </figcaption>
-      <ol className="relative mt-2 sm:mb-3">
-        <span aria-hidden="true" className="absolute bottom-3 left-[6.5px] top-2 w-px bg-rule" />
-        {r.events.map((e, i) => {
-          const done = e.status === "booked";
-          return (
-            <li
-              key={e.when}
-              className="beat relative grid grid-cols-[14px_minmax(0,1fr)] gap-x-3 py-1.5 sm:py-2"
-              style={{ "--d": `${800 + i * 160}ms` }}
-            >
-              <span className={`relative mt-[3px] bg-white ${done ? "text-forest" : "text-carbon-3"}`}>
-                <StatusMark status={e.status} />
-              </span>
-              <span>
-                <span className="tnum block text-[0.6875rem] text-carbon-3">{e.when}</span>
-                <span className={`block text-[0.8125rem] leading-snug sm:text-[0.875rem] ${done ? "font-bold text-forest" : "font-semibold"}`}>{e.what}</span>
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-      <p className="mt-3 border-t border-rule pt-3 text-[0.6875rem] text-carbon-3 sm:mt-auto">{r.note}</p>
-    </figure>
-  );
-}
-
-// 04: the payoff for the owner: attribution.
-function ReportTile({ className = "" }) {
-  const p = exampleJourney.report;
-  return (
-    <div className={`beat flex flex-col justify-between gap-3 rounded-[22px] rounded-bl-[56px] bg-forest p-5 text-white ${className}`} style={{ "--d": "1700ms" }}>
-      <Beat step={p.step} when={p.when} tone="forest" />
-      <div>
-        <p className="text-[1.125rem] font-bold leading-tight tracking-[-0.02em] sm:text-[1.1875rem]">{p.title}</p>
-        <ol className="mt-3 flex items-center gap-1 whitespace-nowrap text-[0.6875rem] font-semibold text-lime sm:text-[0.75rem] lg:text-[0.6875rem] xl:text-[0.75rem]">
-          {p.path.map((x, i) => (
-            <li key={x} className="flex items-center gap-1">
-              {i > 0 && <span aria-hidden="true" className="text-forest-ink">→</span>}
-              {x}
-            </li>
-          ))}
-        </ol>
+      {/* Becomes a booking: overlaps the bottom-right edge */}
+      <div
+        className="beat tile absolute -right-2 bottom-4 w-[13rem] rounded-2xl bg-white p-3 text-carbon shadow-[0_18px_40px_-20px_rgb(22_46_39/0.45)] sm:-right-6 sm:bottom-10 sm:w-[18.5rem] sm:p-4"
+        style={{ "--d": "750ms" }}
+      >
+        <p className="tnum text-[0.6875rem] font-semibold text-carbon-3">{booked.when}</p>
+        <div className="mt-2 flex items-start gap-2.5">
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-forest text-lime">
+            <Icon name="check" size={15} strokeWidth={2.4} />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[0.8125rem] font-bold leading-snug text-forest sm:text-[0.875rem]">{booked.what}</span>
+            <span className="mt-0.5 hidden text-[0.6875rem] text-carbon-3 sm:block">From {exampleJourney.record.source}: “{exampleJourney.query}”</span>
+          </span>
+        </div>
       </div>
-    </div>
-  );
-}
 
-function Mosaic() {
-  return (
-    <div className="relative mx-auto grid w-full max-w-[38rem] grid-cols-2 gap-3 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] sm:gap-4 xl:mr-0">
-      <p className="sr-only">An example of one patient enquiry, from a Google search to an attended consultation, in four steps.</p>
-      <SearchTile className="col-span-2 flex sm:col-span-1 sm:col-start-1 sm:row-span-2 sm:row-start-1 sm:mt-10" />
-      <CaptureTile className="col-span-2 sm:col-span-1 sm:col-start-2 sm:row-start-1" />
-      <RecordTile className="col-span-2 sm:col-span-1 sm:col-start-2 sm:row-span-2 sm:row-start-2" />
-      <ReportTile className="col-span-2 sm:col-span-1 sm:col-start-1 sm:row-start-3" />
-    </div>
+      <figcaption className="mt-3 text-[0.6875rem] text-carbon-3 sm:text-right">{exampleJourney.record.note}</figcaption>
+    </figure>
   );
 }
 
@@ -173,7 +75,7 @@ function emphasise(text, phrases, render) {
 export default function Hero() {
   return (
     <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden bg-ground">
-      <Container className="grid items-center gap-12 pb-24 pt-14 md:gap-14 md:pt-20 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-x-16 xl:gap-y-0 xl:pb-28 xl:pt-24">
+      <Container className="relative grid items-center gap-12 pb-24 pt-14 md:gap-14 md:pt-20 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-x-16 xl:gap-y-0 xl:pb-28 xl:pt-24">
         <div>
           <h1 id="hero-title" className="max-w-[16ch] text-[2.5rem] font-bold leading-[1.06] tracking-[-0.035em] sm:text-[3.25rem] lg:text-[3.75rem]">
             {emphasise(hero.title, hero.titleHighlight, (t, i) => (
@@ -205,7 +107,7 @@ export default function Hero() {
 
         </div>
         <div className="xl:col-start-2 xl:row-span-2 xl:row-start-1">
-          <Mosaic />
+          <HeroVisual />
         </div>
         <p className="max-w-xl border-t xl:col-start-1 xl:row-start-2 xl:mt-10 xl:self-start border-carbon/10 pt-5 text-[0.875rem] leading-relaxed text-carbon-3">
             <span className="font-semibold text-carbon">Your {hero.positioning.toLowerCase()}: {hero.proof.map((p) => `${p.figure} ${p.label.toLowerCase()}`).join(", ")}.</span> {hero.trustLine}
