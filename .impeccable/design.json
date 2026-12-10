@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T09:55:36.007035+00:00",
+  "title": "Design System: Quickupp Softech",
+  "extensions": {
+    "colorMeta": {
+      "forest": {
+        "role": "primary",
+        "displayName": "Evergreen Forest",
+        "canonical": "#1e3d33",
+        "oklch": "oklch(33.3% 0.041 170.7)",
+        "tonalRamp": [
+          "oklch(15% 0.041 170.7)",
+          "oklch(27% 0.041 170.7)",
+          "oklch(39% 0.041 170.7)",
+          "oklch(51% 0.041 170.7)",
+          "oklch(63% 0.041 170.7)",
+          "oklch(75% 0.041 170.7)",
+          "oklch(85% 0.041 170.7)",
+          "oklch(95% 0.041 170.7)"
+        ]
+      },
+      "forest-deep": {
+        "role": "primary",
+        "displayName": "Deep Forest",
+        "canonical": "#162e27",
+        "oklch": "oklch(27.9% 0.033 173.0)",
+        "tonalRamp": [
+          "oklch(15% 0.033 173.0)",
+          "oklch(27% 0.033 173.0)",
+          "oklch(39% 0.033 173.0)",
+          "oklch(51% 0.033 173.0)",
+          "oklch(63% 0.033 173.0)",
+          "oklch(75% 0.033 173.0)",
+          "oklch(85% 0.033 173.0)",
+          "oklch(95% 0.033 173.0)"
+        ]
+      },
+      "forest-2": {
+        "role": "primary",
+        "displayName": "Raised Forest",
+        "canonical": "#29493e",
+        "oklch": "oklch(37.7% 0.043 170.0)",
+        "tonalRamp": [
+          "oklch(15% 0.043 170.0)",
+          "oklch(27% 0.043 170.0)",
+          "oklch(39% 0.043 170.0)",
+          "oklch(51% 0.043 170.0)",
+          "oklch(63% 0.043 170.0)",
+          "oklch(75% 0.043 170.0)",
+          "oklch(85% 0.043 170.0)",
+          "oklch(95% 0.043 170.0)"
+        ]
+      },
+      "forest-line": {
+        "role": "primary",
+        "displayName": "Forest Hairline",
+        "canonical": "#3a5a4f",
+        "oklch": "oklch(43.9% 0.042 170.7)",
+        "tonalRamp": [
+          "oklch(15% 0.042 170.7)",
+          "oklch(27% 0.042 170.7)",
+          "oklch(39% 0.042 170.7)",
+          "oklch(51% 0.042 170.7)",
+          "oklch(63% 0.042 170.7)",
+          "oklch(75% 0.042 170.7)",
+          "oklch(85% 0.042 170.7)",
+          "oklch(95% 0.042 170.7)"
+        ]
+      },
+      "forest-ink": {
+        "role": "primary",
+        "displayName": "Sage Mist",
+        "canonical": "#b9c9c1",
+        "oklch": "oklch(82.1% 0.021 164.5)",
+        "tonalRamp": [
+          "oklch(15% 0.021 164.5)",
+          "oklch(27% 0.021 164.5)",
+          "oklch(39% 0.021 164.5)",
+          "oklch(51% 0.021 164.5)",
+          "oklch(63% 0.021 164.5)",
+          "oklch(75% 0.021 164.5)",
+          "oklch(85% 0.021 164.5)",
+          "oklch(95% 0.021 164.5)"
+        ]
+      },
+      "lime": {
+        "role": "secondary",
+        "displayName": "Electric Lime",
+        "canonical": "#c5f21d",
+        "oklch": "oklch(89.7% 0.214 122.4)",
+        "tonalRamp": [
+          "oklch(15% 0.200 122.4)",
+          "oklch(27% 0.200 122.4)",
+          "oklch(39% 0.200 122.4)",
+          "oklch(51% 0.200 122.4)",
+          "oklch(63% 0.200 122.4)",
+          "oklch(75% 0.200 122.4)",
+          "oklch(85% 0.200 122.4)",
+          "oklch(95% 0.200 122.4)"
+        ]
+      },
+      "lime-deep": {
+        "role": "secondary",
+        "displayName": "Pressed Lime",
+        "canonical": "#a9d40c",
+        "oklch": "oklch(81.0% 0.197 123.2)",
+        "tonalRamp": [
+          "oklch(15% 0.197 123.2)",
+          "oklch(27% 0.197 123.2)",
+          "oklch(39% 0.197 123.2)",
+          "oklch(51% 0.197 123.2)",
+          "oklch(63% 0.197 123.2)",
+          "oklch(75% 0.197 123.2)",
+          "oklch(85% 0.197 123.2)",
+          "oklch(95% 0.197 123.2)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Pale Ground",
+        "canonical": "#f3f4f1",
+        "oklch": "oklch(96.6% 0.004 121.6)",
+        "tonalRamp": [
+          "oklch(15% 0.004 121.6)",
+          "oklch(27% 0.004 121.6)",
+          "oklch(39% 0.004 121.6)",
+          "oklch(51% 0.004 121.6)",
+          "oklch(63% 0.004 121.6)",
+          "oklch(75% 0.004 121.6)",
+          "oklch(85% 0.004 121.6)",
+          "oklch(95% 0.004 121.6)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(27% 0.000 89.9)",
+          "oklch(39% 0.000 89.9)",
+          "oklch(51% 0.000 89.9)",
+          "oklch(63% 0.000 89.9)",
+          "oklch(75% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "carbon": {
+        "role": "neutral",
+        "displayName": "Carbon",
+        "canonical": "#15201b",
+        "oklch": "oklch(23.1% 0.018 165.1)",
+        "tonalRamp": [
+          "oklch(15% 0.018 165.1)",
+          "oklch(27% 0.018 165.1)",
+          "oklch(39% 0.018 165.1)",
+          "oklch(51% 0.018 165.1)",
+          "oklch(63% 0.018 165.1)",
+          "oklch(75% 0.018 165.1)",
+          "oklch(85% 0.018 165.1)",
+          "oklch(95% 0.018 165.1)"
+        ]
+      },
+      "carbon-2": {
+        "role": "neutral",
+        "displayName": "Slate Leaf",
+        "canonical": "#56615b",
+        "oklch": "oklch(48.1% 0.017 162.0)",
+        "tonalRamp": [
+          "oklch(15% 0.017 162.0)",
+          "oklch(27% 0.017 162.0)",
+          "oklch(39% 0.017 162.0)",
+          "oklch(51% 0.017 162.0)",
+          "oklch(63% 0.017 162.0)",
+          "oklch(75% 0.017 162.0)",
+          "oklch(85% 0.017 162.0)",
+          "oklch(95% 0.017 162.0)"
+        ]
+      },
+      "carbon-3": {
+        "role": "neutral",
+        "displayName": "Moss Grey",
+        "canonical": "#646d68",
+        "oklch": "oklch(52.5% 0.013 161.7)",
+        "tonalRamp": [
+          "oklch(15% 0.013 161.7)",
+          "oklch(27% 0.013 161.7)",
+          "oklch(39% 0.013 161.7)",
+          "oklch(51% 0.013 161.7)",
+          "oklch(63% 0.013 161.7)",
+          "oklch(75% 0.013 161.7)",
+          "oklch(85% 0.013 161.7)",
+          "oklch(95% 0.013 161.7)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#e1e4df",
+        "oklch": "oklch(91.5% 0.007 132.4)",
+        "tonalRamp": [
+          "oklch(15% 0.007 132.4)",
+          "oklch(27% 0.007 132.4)",
+          "oklch(39% 0.007 132.4)",
+          "oklch(51% 0.007 132.4)",
+          "oklch(63% 0.007 132.4)",
+          "oklch(75% 0.007 132.4)",
+          "oklch(85% 0.007 132.4)",
+          "oklch(95% 0.007 132.4)"
+        ]
+      },
+      "danger": {
+        "role": "neutral",
+        "displayName": "Clinical Red",
+        "canonical": "#b42318",
+        "oklch": "oklch(50.0% 0.182 29.5)",
+        "tonalRamp": [
+          "oklch(15% 0.182 29.5)",
+          "oklch(27% 0.182 29.5)",
+          "oklch(39% 0.182 29.5)",
+          "oklch(51% 0.182 29.5)",
+          "oklch(63% 0.182 29.5)",
+          "oklch(75% 0.182 29.5)",
+          "oklch(85% 0.182 29.5)",
+          "oklch(95% 0.182 29.5)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero and final CTA headlines only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Trust-bar figures, tabular."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, step and list item titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Section leads under titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Card and answer copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, nav, form labels."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Example labels, timestamps, contact strip."
+      }
+    },
+    "shadows": [
+      {
+        "name": "specimen-lift",
+        "value": "0 1px 2px rgb(21 32 27 / 0.06), 0 16px 32px -20px rgb(21 32 27 / 0.25)",
+        "purpose": "Only on white tiles depicting an illustrative example artifact."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px rgb(197 242 29 / 0.45)",
+        "purpose": "Form field focus, paired with a forest border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Audit badge ring rotation (900ms, 120deg)."
+      },
+      {
+        "name": "state-color",
+        "value": "150ms ease-out",
+        "purpose": "Button and link color/border transitions."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "200ms ease-out, translateX(2px)",
+        "purpose": "Button arrow on hover."
+      },
+      {
+        "name": "ticker",
+        "value": "48s linear infinite, translateX(-50%)",
+        "purpose": "Services ticker; pauses on hover, stops under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "textures": [
+      {
+        "name": "hatch",
+        "value": "repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.07) 0 1.5px, transparent 1.5px 9px)",
+        "purpose": "28px strips on top and bottom edges of forest bands."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Forest pill with trailing arrow; the default action on white and ground.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Get your free healthcare growth audit <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8h9.5M8.5 3.5 13 8l-4.5 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:10px;border-radius:9999px;padding:14px 24px;font-family:var(--font-sans, 'Manrope Variable', ui-sans-serif, system-ui, sans-serif);font-size:0.9375rem;font-weight:600;line-height:1.25;border:1px solid transparent;cursor:pointer;transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out} .ds-btn svg{transition:transform 200ms ease-out} .ds-btn:hover svg{transform:translateX(2px)} .ds-btn:focus-visible{outline:2px solid var(--color-forest, #1e3d33);outline-offset:3px} .ds-btn-primary{background:#1e3d33;color:#fff} .ds-btn-primary:hover{background:#162e27}"
+    },
+    {
+      "name": "On-dark Button",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "Lime pill with forest-deep label; the action inside forest surfaces.",
+      "html": "<div class=\"ds-dark\"><button class=\"ds-btn ds-btn-lime\">Let's identify your growth opportunities <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8h9.5M8.5 3.5 13 8l-4.5 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:10px;border-radius:9999px;padding:14px 24px;font-family:var(--font-sans, 'Manrope Variable', ui-sans-serif, system-ui, sans-serif);font-size:0.9375rem;font-weight:600;line-height:1.25;border:1px solid transparent;cursor:pointer;transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out} .ds-btn svg{transition:transform 200ms ease-out} .ds-btn:hover svg{transform:translateX(2px)} .ds-btn:focus-visible{outline:2px solid var(--color-forest, #1e3d33);outline-offset:3px} .ds-dark{background:#1e3d33;padding:24px;border-radius:22px} .ds-btn-lime{background:#c5f21d;color:#162e27} .ds-btn-lime:hover{background:#a9d40c} .ds-dark .ds-btn:focus-visible{outline-color:#c5f21d}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White pill with a faint carbon border; the quieter second action.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Schedule a strategy call <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8h9.5M8.5 3.5 13 8l-4.5 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:10px;border-radius:9999px;padding:14px 24px;font-family:var(--font-sans, 'Manrope Variable', ui-sans-serif, system-ui, sans-serif);font-size:0.9375rem;font-weight:600;line-height:1.25;border:1px solid transparent;cursor:pointer;transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out} .ds-btn svg{transition:transform 200ms ease-out} .ds-btn:hover svg{transform:translateX(2px)} .ds-btn:focus-visible{outline:2px solid var(--color-forest, #1e3d33);outline-offset:3px} .ds-btn-secondary{background:#fff;color:#15201b;border-color:rgb(21 32 27 / 0.25)} .ds-btn-secondary:hover{border-color:#15201b}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "White field, 12px radius; forest border and lime halo on focus.",
+      "html": "<label class=\"ds-field\"><span>Full name *</span><input class=\"ds-input\" placeholder=\"Dr. Ananya Rao\"></label>",
+      "css": ".ds-field{display:block;font-family:var(--font-sans, 'Manrope Variable', ui-sans-serif, system-ui, sans-serif);max-width:320px} .ds-field span{display:block;margin-bottom:6px;font-size:0.875rem;font-weight:600;color:#15201b} .ds-input{width:100%;border-radius:12px;border:1px solid rgb(21 32 27 / 0.2);background:#fff;padding:12px 16px;font:inherit;font-size:1rem;color:#15201b;outline:none;transition:border-color 150ms,box-shadow 150ms} .ds-input::placeholder{color:rgb(100 109 104 / 0.8)} .ds-input:focus{border-color:#1e3d33;box-shadow:0 0 0 3px rgb(197 242 29 / 0.45)}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Translucent white sticky bar: lime disc mark, carbon-2 links, forest pill.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-logo\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"16\" fill=\"#c5f21d\"/><circle cx=\"15.5\" cy=\"15.5\" r=\"7\" fill=\"none\" stroke=\"#1e3d33\" stroke-width=\"3.2\"/><path d=\"m19.5 19.5 4 4\" stroke=\"#1e3d33\" stroke-width=\"3.2\" stroke-linecap=\"round\"/></svg>Quickupp Softech</span><span class=\"ds-links\"><a href=\"#\">Services</a><a href=\"#\">Approach</a><a href=\"#\">FAQs</a></span><a class=\"ds-btn ds-btn-primary\" href=\"#\">Schedule a call <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8h9.5M8.5 3.5 13 8l-4.5 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></nav>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:10px;border-radius:9999px;padding:14px 24px;font-family:var(--font-sans, 'Manrope Variable', ui-sans-serif, system-ui, sans-serif);font-size:0.9375rem;font-weight:600;line-height:1.25;border:1px solid transparent;cursor:pointer;transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out} .ds-btn svg{transition:transform 200ms ease-out} .ds-btn:hover svg{transform:translateX(2px)} .ds-btn:focus-visible{outline:2px solid var(--color-forest, #1e3d33);outline-offset:3px} .ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;padding:0 32px;background:rgb(255 255 255 / 0.95);border-bottom:1px solid rgb(21 32 27 / 0.08);font-family:var(--font-sans, 'Manrope Variable', ui-sans-serif, system-ui, sans-serif)} .ds-logo{display:flex;align-items:center;gap:10px;font-size:1.1875rem;font-weight:700;letter-spacing:-0.02em;color:#15201b} .ds-links{display:flex;gap:36px} .ds-links a{font-size:0.9375rem;font-weight:500;color:#56615b;text-decoration:none;transition:color 150ms} .ds-links a:hover{color:#15201b} .ds-btn-primary{background:#1e3d33;color:#fff;text-decoration:none;padding:12px 24px} .ds-btn-primary:hover{background:#162e27}"
+    },
+    {
+      "name": "Service Card Group",
+      "kind": "card",
+      "refersTo": "tile-lime-lead",
+      "description": "Forest band tiles: one lime lead card, the rest raised forest, each with a forest icon chip.",
+      "html": "<div class=\"ds-band\"><div class=\"ds-card ds-card-lead\"><span class=\"ds-chip\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/></svg></span><h3>Google Ads and performance marketing</h3><p>Reach people actively searching for your treatments.</p></div><div class=\"ds-card\"><span class=\"ds-chip\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m20 20-4.5-4.5\"/></svg></span><h3>SEO and AI search optimization</h3><p>Improve visibility across Google and AI-powered search.</p></div></div>",
+      "css": ".ds-band{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px;background:#1e3d33;font-family:var(--font-sans, 'Manrope Variable', ui-sans-serif, system-ui, sans-serif)} .ds-card{border-radius:22px;padding:28px;background:#29493e;color:#fff} .ds-card p{color:#b9c9c1;line-height:1.625;margin:16px 0 0} .ds-card h3{margin:24px 0 0;padding-bottom:16px;border-bottom:1px solid #3a5a4f;font-size:1.25rem;font-weight:700;letter-spacing:-0.02em;line-height:1.375} .ds-card-lead{background:#c5f21d;color:#162e27} .ds-card-lead p{color:rgb(22 46 39 / 0.8)} .ds-card-lead h3{border-color:rgb(30 61 51 / 0.2)} .ds-chip{display:grid;place-items:center;width:44px;height:44px;border-radius:9999px;background:#1e3d33;color:#c5f21d}"
+    },
+    {
+      "name": "Pips Bullet",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Two-dot marker used as reason bullet and stat divider.",
+      "html": "<div class=\"ds-reason\"><svg width=\"30\" height=\"16\" viewBox=\"0 0 30 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"8\" fill=\"#c5f21d\"/><path d=\"M15 0a8 8 0 0 1 0 16Z\" fill=\"#1e3d33\"/><path d=\"M21 0a8 8 0 0 1 0 16Z\" fill=\"#1e3d33\"/></svg><div><strong>Healthcare marketing experience</strong><p>5+ years of experience in healthcare marketing.</p></div></div>",
+      "css": ".ds-reason{display:flex;gap:16px;padding:24px 0;border-top:1px solid rgb(21 32 27 / 0.12);border-bottom:1px solid rgb(21 32 27 / 0.12);font-family:var(--font-sans, 'Manrope Variable', ui-sans-serif, system-ui, sans-serif);max-width:380px} .ds-reason svg{margin-top:4px;flex-shrink:0} .ds-reason strong{font-size:1.1875rem;font-weight:700;letter-spacing:-0.02em;color:#15201b} .ds-reason p{margin:8px 0 0;color:#56615b;line-height:1.625}"
+    },
+    {
+      "name": "Audit Badge",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Scalloped forest seal with ring text and lime arrow center; ring turns on hover.",
+      "html": "<a class=\"ds-badge\" href=\"#\" aria-label=\"Get your free growth audit\"><svg viewBox=\"0 0 120 120\" width=\"120\" height=\"120\" aria-hidden=\"true\"><defs><path id=\"ds-ring\" d=\"M60,60 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0\"/></defs><circle cx=\"60\" cy=\"60\" r=\"60\" fill=\"#1e3d33\"/><circle cx=\"60\" cy=\"60\" r=\"51\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\"0.35\" stroke-dasharray=\"1.5 3\"/><g class=\"ds-ring\"><text fill=\"#fff\" font-size=\"9.5\" font-weight=\"700\"><textPath href=\"#ds-ring\" textLength=\"247\" lengthAdjust=\"spacing\">FREE GROWTH AUDIT · FREE GROWTH AUDIT ·</textPath></text></g><circle cx=\"60\" cy=\"60\" r=\"17\" fill=\"#c5f21d\"/><path d=\"M53 60h13M61 54.5 66.5 60 61 65.5\" fill=\"none\" stroke=\"#1e3d33\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-badge{display:block;width:120px;height:120px;border-radius:9999px;font-family:var(--font-sans, 'Manrope Variable', ui-sans-serif, system-ui, sans-serif)} .ds-ring{transform-origin:60px 60px;transition:transform 900ms cubic-bezier(0.16,1,0.3,1)} .ds-badge:hover .ds-ring,.ds-badge:focus-visible .ds-ring{transform:rotate(120deg)} .ds-badge:focus-visible{outline:2px solid #1e3d33;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Green Room Ledger",
+    "overview": "A confident agency system in deep forest and electric lime, set on a pale grey ground, that sells a healthcare mechanism rather than a mood. The page alternates white and ground sections with full-bleed forest bands; lime is the single electric note that marks the next action, the leading item, or the proof. Type is one family, Manrope, set bold and tight at display sizes and calm and roomy in running text, so the voice is sure of itself without shouting.\n\nDensity is moderate: generous section padding, rounded tiles with one oversized corner, hairline rules between list rows. Proof is shown through clearly labelled example artifacts (a search ad, an enquiry register) rather than stock photography. The system's recurring signatures are the pill button with an arrow, the two-dot pip marker, the circular audit badge, the services ticker, and the hatched edge strips on forest bands.\n\nThe world was pinned by a user-supplied agency reference (forest + lime, pill buttons, rounded tiles, circular badge, ticker, stats row with two-dot dividers, forest services band with one lime card). Future surfaces follow that reference.",
+    "keyCharacteristics": [
+      "Forest + lime on white and ground; lime used as a scarce accent, never as a text color on light surfaces.",
+      "One typeface (Manrope Variable), bold and negatively tracked for display, regular at 1.625 line-height for reading.",
+      "Rounded tiles (22px) with one larger corner on feature tiles; pills for every action.",
+      "Flat surfaces; depth comes from tonal stepping (forest, forest-2) not shadows.",
+      "Hand-drawn inline SVG for every mark: icons, pips, badge, logo, status marks."
+    ],
+    "rules": [
+      {
+        "name": "The One Lime Rule",
+        "body": "Lime marks at most one featured item per group (the first service card, one mosaic tile, the final CTA panel). When everything is lime, nothing is the next step.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lime Is Never Ink Rule",
+        "body": "Lime appears as a fill or as text on forest only. On white or ground it carries a forest-deep label; it is never body text or a link color on light surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Surface-Aware Accent Rule",
+        "body": "Every accent declares the surface it sits on: focus outlines switch from forest to lime inside forest bands, pips switch tone (light, forest, lime) so neither dot disappears.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tight Display Rule",
+        "body": "Anything 1.125rem and up is tracked negative (-0.01em to -0.04em, tighter as it grows). Running text is never tracked.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Phone numbers, stats, times, step numbers and budgets use tabular lining numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Uppercase Rule",
+        "body": "No uppercase labels or letterspaced kickers. The only uppercase text is the badge ring, set along a circular path.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Tile Rule",
+        "body": "Cards and tiles sit flat on a contrasting tone. A shadow means \"this is an example document\", never \"this is important\".",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Big Corner Rule",
+        "body": "A feature tile may enlarge exactly one corner; the other three stay at the tile radius.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** alternate white and ground sections and reserve forest for full bands, statement panels and the open state.",
+      "**Do** give every forest band its hatched top and bottom edge strip.",
+      "**Do** end each section group with a pill action pointing to the audit form.",
+      "**Do** label any illustrative artifact as \"Example\" in a caption and keep it free of real-looking clinic names or result figures.",
+      "**Do** draw icons and marks as inline stroke SVG at 1.6 to 2px stroke, inheriting currentColor.",
+      "**Do** honor reduced motion: the ticker stops, transitions collapse."
+    ],
+    "donts": [
+      "**Don't** use lime as text on white or ground, or as a link color.",
+      "**Don't** feature more than one lime item in a card group.",
+      "**Don't** add a second typeface; hierarchy comes from Manrope weight and tracking.",
+      "**Don't** put drop shadows on ordinary cards or buttons; shadows belong to example artifacts and the focus halo.",
+      "**Don't** add uppercase kickers or eyebrow labels above section titles.",
+      "**Don't** use square or slightly rounded buttons; every action is a pill.",
+      "**Don't** use stock doctor photography."
+    ]
+  }
+}
