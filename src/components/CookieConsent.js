@@ -68,7 +68,7 @@ export default function CookieConsent() {
       tabIndex={-1}
       role="region"
       aria-label="Cookie preferences"
-      className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-xl rounded-2xl border border-line bg-paper p-5 text-ink shadow-[0_24px_48px_-12px_rgba(16,36,59,0.25)] outline-none sm:bottom-6 md:inset-x-auto md:right-6"
+      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-2xl border border-line bg-paper p-5 text-ink shadow-[0_24px_48px_-12px_rgba(16,36,59,0.25)] outline-none sm:bottom-6 md:inset-x-auto md:right-6"
     >
       <p className="font-display text-lg font-semibold">Your cookie choices</p>
       <p className="mt-2 text-sm leading-relaxed text-ink-2">

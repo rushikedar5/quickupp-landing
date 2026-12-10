@@ -1,8 +1,8 @@
 import Link from "next/link";
-import Icon from "../ui/Icon";
 import { ButtonLink } from "../ui/Button";
 import { Container } from "../ui/Section";
 import NavLinks from "./NavLinks";
+import MobileMenu from "./MobileMenu";
 import { company, secondaryCta } from "@/content/site";
 
 const links = [
@@ -50,9 +50,7 @@ export default function Header() {
           <Logo />
           <NavLinks links={links} />
           <div className="flex items-center gap-4">
-            <a href={company.phoneHref} className="grid size-10 place-items-center rounded-full border border-carbon/15 text-carbon md:hidden" aria-label={`Call ${company.phone}`}>
-              <Icon name="phone" size={18} strokeWidth={1.6} />
-            </a>
+            <MobileMenu links={links} cta={secondaryCta} phone={company.phone} phoneHref={company.phoneHref} />
             <div className="hidden lg:block">
               <ButtonLink href="/#audit" className="py-3!">{secondaryCta}</ButtonLink>
             </div>

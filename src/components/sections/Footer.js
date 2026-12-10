@@ -7,7 +7,7 @@ import { company } from "@/content/site";
 export default function Footer() {
   const link = "transition-colors hover:text-white";
   return (
-    <footer className="on-forest bg-forest-deep pb-28 pt-16 text-white/70 md:pb-10">
+    <footer className="on-forest bg-forest-deep pb-10 pt-16 text-white/70">
       <Container>
         <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-[1.3fr_1fr_1fr]">
           <div>

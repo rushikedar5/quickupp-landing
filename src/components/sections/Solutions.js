@@ -23,9 +23,9 @@ function Service({ s, i }) {
 export default function Solutions() {
   return (
     <Section id="services" tone="forest" bg={backgrounds.services} aria-labelledby="services-title">
-      <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeader id="services-title" title={solutions.title} lead={solutions.lead} leadClass="text-forest-ink" />
-        <ButtonLink data-reveal href="#audit" variant="secondary" className="shrink-0 self-start border-0 md:self-end">{solutions.cta}</ButtonLink>
+        <ButtonLink data-reveal href="#audit" variant="secondary" className="shrink-0 self-start border-0 lg:self-end">{solutions.cta}</ButtonLink>
       </div>
       <ul className="service-grid mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {solutions.items.map((s, i) => (

@@ -215,6 +215,8 @@ details[open] > summary ~ * {
 }
 .legal a {
   @apply font-semibold text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest;
+  /* Long URLs (third-party policy links) wrap instead of pushing the page wider on phones */
+  overflow-wrap: anywhere;
 }
 .legal strong {
   @apply font-semibold text-carbon;

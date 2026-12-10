@@ -86,6 +86,15 @@ export const problems = {
     "You can't tell which marketing channels generate appointments.",
     "Your digital presence doesn't reflect your hospital's actual reputation.",
   ],
+  // The phrase in each item above that carries the problem; shown in bold.
+  highlights: [
+    "important Google searches",
+    "more visibility",
+    "lack quality",
+    "isn't converting visitors",
+    "which marketing channels",
+    "actual reputation",
+  ],
   statement: "Your hospital deserves a digital growth strategy that works beyond likes, clicks and impressions.",
   cta: "Let's identify your growth opportunities",
 };

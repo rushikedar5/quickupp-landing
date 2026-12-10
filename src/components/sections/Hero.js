@@ -11,8 +11,8 @@ function HeroVisual() {
   const c = exampleJourney.capture;
   const booked = exampleJourney.record.events.find((e) => e.status === "booked");
   return (
-    <figure className="relative mx-auto w-full max-w-[36rem] xl:mr-0">
-      <div className="beat tile-frame relative aspect-square overflow-hidden rounded-[28px] rounded-tr-[96px] bg-forest sm:aspect-[5/4] xl:aspect-[1/1.02]">
+    <figure className="relative mx-auto w-full max-w-[36rem] lg:mr-0">
+      <div className="beat tile-frame relative aspect-square overflow-hidden rounded-[28px] rounded-tr-[96px] bg-forest sm:aspect-[5/4] lg:aspect-[1/1.05] xl:aspect-[1/1.02]">
         <Image
           src={photos.hero.src}
           alt={photos.hero.alt}
@@ -20,7 +20,7 @@ function HeroVisual() {
           preload
           fetchPriority="high"
           placeholder="blur"
-          sizes="(min-width: 1280px) 36rem, (min-width: 640px) 36rem, 100vw"
+          sizes="(min-width: 640px) 36rem, 100vw"
           className="object-cover object-[72%_center]"
         />
       </div>
@@ -44,7 +44,7 @@ function HeroVisual() {
 
       {/* Becomes a booking: overlaps the bottom-right edge */}
       <div
-        className="beat tile absolute -right-2 bottom-4 w-[13rem] rounded-2xl bg-white p-3 text-carbon shadow-[0_18px_40px_-20px_rgb(22_46_39/0.45)] sm:-right-6 sm:bottom-10 sm:w-[18.5rem] sm:p-4"
+        className="beat tile absolute -right-2 bottom-4 w-[13rem] rounded-2xl bg-white p-3 text-carbon shadow-[0_18px_40px_-20px_rgb(22_46_39/0.45)] sm:-right-6 sm:bottom-10 sm:w-[18.5rem] lg:-right-3 xl:-right-6 sm:p-4"
         style={{ "--d": "750ms" }}
       >
         <p className="tnum text-[0.6875rem] font-semibold text-carbon-3">{booked.when}</p>
@@ -75,9 +75,9 @@ function emphasise(text, phrases, render) {
 export default function Hero() {
   return (
     <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden bg-ground">
-      <Container className="relative grid items-center gap-12 pb-24 pt-14 md:gap-14 md:pt-20 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-x-16 xl:gap-y-0 xl:pb-28 xl:pt-24">
+      <Container className="relative grid items-center gap-12 pb-24 pt-14 md:gap-14 md:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-12 lg:gap-y-0 lg:pb-28 lg:pt-24 xl:gap-x-16">
         <div>
-          <h1 id="hero-title" className="max-w-[16ch] text-[2.5rem] font-bold leading-[1.06] tracking-[-0.035em] sm:text-[3.25rem] lg:text-[3.75rem]">
+          <h1 id="hero-title" className="max-w-[16ch] text-[2.5rem] font-bold leading-[1.06] tracking-[-0.035em] sm:text-[3.25rem] lg:text-[3.125rem] xl:text-[3.75rem]">
             {emphasise(hero.title, hero.titleHighlight, (t, i) => (
               <span key={i} className="box-decoration-clone bg-[linear-gradient(transparent_60%,var(--color-lime)_60%,var(--color-lime)_90%,transparent_90%)] px-1 -mx-1">
                 {t}
@@ -92,24 +92,24 @@ export default function Hero() {
             ))}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <ButtonLink href="#audit" className="w-full py-4 sm:w-auto xl:px-5! xl:text-[0.875rem]!">
+            <ButtonLink href="#audit" className="w-full py-4 sm:w-auto lg:px-5! lg:text-[0.875rem]!">
               {primaryCta}
             </ButtonLink>
             <ButtonLink
               href="#audit"
               variant="secondary"
               arrow={false}
-              className="w-full border-carbon/20 bg-transparent py-4 hover:bg-white sm:w-auto xl:px-5! xl:text-[0.875rem]!"
+              className="w-full border-carbon/20 bg-transparent py-4 hover:bg-white sm:w-auto lg:px-5! lg:text-[0.875rem]!"
             >
               {secondaryCta}
             </ButtonLink>
           </div>
 
         </div>
-        <div className="xl:col-start-2 xl:row-span-2 xl:row-start-1">
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <HeroVisual />
         </div>
-        <p className="max-w-xl border-t xl:col-start-1 xl:row-start-2 xl:mt-10 xl:self-start border-carbon/10 pt-5 text-[0.875rem] leading-relaxed text-carbon-3">
+        <p className="max-w-xl border-t lg:col-start-1 lg:row-start-2 lg:mt-10 lg:self-start border-carbon/10 pt-5 text-[0.875rem] leading-relaxed text-carbon-3">
             <span className="font-semibold text-carbon">Your {hero.positioning.toLowerCase()}: {hero.proof.map((p) => `${p.figure} ${p.label.toLowerCase()}`).join(", ")}.</span> {hero.trustLine}
           </p>
       </Container>

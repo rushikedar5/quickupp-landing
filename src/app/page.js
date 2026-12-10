@@ -11,7 +11,6 @@ import LeadSection from "@/components/sections/LeadSection";
 import Faq from "@/components/sections/Faq";
 import FinalCta from "@/components/sections/FinalCta";
 import Footer from "@/components/sections/Footer";
-import MobileCtaBar from "@/components/sections/MobileCtaBar";
 import RevealObserver from "@/components/motion/RevealObserver";
 import { company, faqs } from "@/content/site";
 
@@ -54,7 +53,6 @@ export default function Home() {
         <FinalCta />
       </main>
       <Footer />
-      <MobileCtaBar />
       <RevealObserver />
     </>
   );
