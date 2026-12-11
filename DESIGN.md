@@ -130,7 +130,7 @@ components:
 
 A confident agency system in deep forest and electric lime, set on a pale grey ground, that sells a healthcare mechanism rather than a mood. The page alternates white and ground sections with full-bleed forest bands; lime is the single electric note that marks the next action, the leading item, or the proof. Type is one family, Manrope, set bold and tight at display sizes and calm and roomy in running text, so the voice is sure of itself without shouting.
 
-Density is moderate: generous section padding, rounded tiles with one oversized corner, hairline rules between list rows. Proof is shown through clearly labelled example artifacts (a search ad, an enquiry register). Real photography (Unsplash License, listed with credits in `src/content/photos.js`) places the page in hospitals and clinics: a large consultation photo in the hero with two floating example cards (enquiry in, booking made), one photo per speciality, a consultation in Why us. Hospital interiors also sit, tinted into the forest colour at 16 to 24% opacity, behind the forest bands. Photos sit in rounded tiles that keep the one-oversized-corner signature, served through `next/image` with blur placeholders. The system's recurring signatures are the pill button with an arrow, the two-dot pip marker, the circular audit badge, the services ticker, and the hatched edge strips on forest bands.
+Density is moderate: generous section padding, rounded tiles with one oversized corner, hairline rules between list rows. Proof is shown through clearly labelled example artifacts (a search ad, an enquiry register). Real photography (Unsplash License, listed with credits in `src/content/photos.js`) places the page in hospitals and clinics: a large consultation photo in the dark forest hero with two floating example cards (enquiry in on a forest-2 card, booking made on white), one photo per speciality, a consultation in Why us. Hospital interiors also sit, tinted into the forest colour at 16 to 24% opacity, behind the forest bands; the hero carries the corridor photo at 60%, softly blurred and darkened behind the copy. Photos sit in rounded tiles that keep the one-oversized-corner signature, served through `next/image` with blur placeholders. The system's recurring signatures are the pill button with an arrow, the two-dot pip marker, the circular audit badge, the services ticker, and the hatched edge strips on forest bands.
 
 The world was pinned by a user-supplied agency reference (forest + lime, pill buttons, rounded tiles, circular badge, ticker, stats row with two-dot dividers, forest services band with one lime card). Future surfaces follow that reference.
 
@@ -146,18 +146,19 @@ The world was pinned by a user-supplied agency reference (forest + lime, pill bu
 A two-hue world: a deep evergreen family carries structure and authority, one acid lime carries action and emphasis, and green-tinted greys carry everything else.
 
 ### Primary
-- **Evergreen Forest** (forest): the brand surface. Full-bleed bands (services, audit form, top contact strip, ticker), the primary button, feature tiles, open FAQ items, the audit badge body, and focus outlines on light surfaces.
+- **Evergreen Forest** (forest): the brand surface. Full-bleed bands (services, audit form, ticker), the primary button, feature tiles, open FAQ items, the audit badge body, and focus outlines on light surfaces.
 - **Deep Forest** (forest-deep): hover state of the primary button, footer ground, and the text color on lime surfaces.
 - **Raised Forest** (forest-2): tiles sitting on a forest band (service cards, the audit offer panel).
 - **Forest Hairline** (forest-line): dividers inside forest surfaces.
 - **Sage Mist** (forest-ink): secondary text on forest surfaces (leads, card copy, FAQ answers).
 
 ### Secondary
-- **Electric Lime** (lime): the action and emphasis accent. On-dark buttons, the lead service card, the final CTA panel, the audit tab in the contact strip, icon chips and ticker asterisks on forest, the badge center, text selection, focus outlines on forest.
+- **Electric Lime** (lime): the action and emphasis accent. On-dark buttons, the lead service card, the final CTA panel, the hero headline emphasis, icon chips and ticker asterisks on forest, the badge center, text selection, focus outlines on forest.
 - **Pressed Lime** (lime-deep): hover state of lime buttons and the audit tab.
 
 ### Neutral
-- **Pale Ground** (ground): alternating section ground and the hero ground; small tile fill on white (FAQ items, cross chips).
+- **Deep Forest** also grounds the hero band, the header while it sits over the hero, and the admin sidebar.
+- **Pale Ground** (ground): alternating section ground and the admin work area; small tile fill on white (FAQ items, cross chips).
 - **White** (white): default page surface and tiles on ground.
 - **Carbon** (carbon): primary text, headings.
 - **Slate Leaf** (carbon-2): secondary text, section leads, nav links at rest.
@@ -187,7 +188,7 @@ A two-hue world: a deep evergreen family carries structure and authority, one ac
 - **Lead** (400, 1.0625rem, 1.625): section leads, max width about 36rem.
 - **Body** (400, 1rem, 1.625): card and answer copy.
 - **Label** (600, 0.9375rem): buttons, nav, form labels (0.875rem), inline proof lines.
-- **Caption** (400, 0.6875 to 0.8125rem): example labels, timestamps, contact strip.
+- **Caption** (400, 0.6875 to 0.8125rem): example labels, timestamps.
 
 ### Named Rules
 **The Tight Display Rule.** Anything 1.125rem and up is tracked negative (-0.01em to -0.04em, tighter as it grows). Running text is never tracked.
@@ -200,11 +201,11 @@ A two-hue world: a deep evergreen family carries structure and authority, one ac
 
 A centered container of 76rem with 20px gutters on phones and 32px from small screens up. Sections stack vertically and alternate white and ground, punctuated by forest bands. Light sections pad 80px vertically (112px from md); forest bands pad 96px (128px from md) to leave room for their hatched edge strips.
 
-Recurring compositions: an asymmetric two-column split (about 0.85fr / 1.15fr, gap 64 to 80px) where the left column holds the title and goes sticky at top 112px on large screens; card grids at 3 columns (lg) and 2 (sm) with 12 to 16px gaps; hairline-ruled lists bordered top and bottom by carbon at 12%. Content is mobile-first: on phones a fixed bottom bar keeps Call and Audit in reach, and the header collapses to logo plus a round phone button. Anchor scrolling uses a 5.5rem scroll padding for the sticky header.
+Recurring compositions: an asymmetric two-column split (about 0.85fr / 1.15fr, gap 64 to 80px) where the left column holds the title and goes sticky at top 112px on large screens; card grids at 3 columns (lg) and 2 (sm) with 12 to 16px gaps; hairline-ruled lists bordered top and bottom by carbon at 12%. Content is mobile-first: below lg the header collapses to the logo plus a round three-line menu button that drops a panel with the section links, the audit action and the phone number. Anchor scrolling uses a 5.5rem scroll padding for the sticky header.
 
 ## Elevation & Depth
 
-Flat by default. Depth is carried by tonal stepping: ground under white tiles, forest-2 tiles on forest bands, forest-deep for the footer. The header is translucent white (95%) with a light backdrop blur and a hairline bottom border.
+Flat by default. Depth is carried by tonal stepping: ground under white tiles, forest-2 tiles on forest bands, forest-deep for the footer. The header is translucent (95%) with a backdrop blur and a hairline bottom border: forest-deep with white text while it overlaps the hero, white with carbon text once the hero scrolls away and on pages without a hero.
 
 ### Shadow Vocabulary
 - **Specimen lift** (`box-shadow: 0 1px 2px rgb(21 32 27 / 0.06), 0 16px 32px -20px rgb(21 32 27 / 0.25)`): only on white tiles that depict an illustrative example artifact (the search ad, the enquiry register), lifting them off the ground like a document on a desk.
@@ -245,9 +246,10 @@ Confident pills with a trailing arrow that nudges right on hover.
 - **Radio options:** 20px circles, carbon at 30% border, filling forest with a lime tick when checked.
 
 ### Navigation
-- **Contact strip:** 40px forest bar (md up) with phone, mail, address in white 85% with lime icons; ends in a lime audit tab with a 20px rounded top-left corner bleeding to the edge.
-- **Header:** sticky, 72px, translucent white; nav links 0.9375rem medium in carbon-2, carbon on hover; primary pill on the right (lg). Mobile: round bordered phone button.
-- **Mobile CTA bar:** fixed bottom, bordered Call pill and a wider forest Audit pill.
+- **Header:** sticky, 72px, adaptive (see Elevation). Over the hero: white logo text, nav links in forest-ink with a lime current-section underline, a white pill CTA. Light state: carbon-2 links with a forest underline, a forest pill CTA. Mobile (below lg): round bordered three-line button that folds into a cross; the dropdown panel follows the header's tone.
+
+### Admin
+The signed-in admin lives in the same world. A forest-deep sidebar (18rem, collapsible to 5.5rem icons; the choice persists and is restored before paint) with the logo and a panel-icon toggle on top, grouped nav items as icon chips (lime chip and forest-2 row when current), and View website / Sign out at the foot over a hatch strip. Below lg a forest-deep top bar with the same three-line menu pattern as the website. The work area is ground with white tiles: stats (the first tile forest with one big corner), a pill filter bar with counts, the leads table from lg (cards below, two across on tablets), status as tinted pills, and the content editor with counters, inline errors and a sticky save bar. Sign-in is a white card on forest-deep.
 
 ### Pips (signature)
 The two-dot marker: a 16px disc followed by two half-discs (30 by 16px). Used as a bullet for reasons and assurances, as the centered divider between trust stats, and as a hover reveal on list rows. Tones: lime + forest on light, lime + white on forest, forest + white on lime.

@@ -4,9 +4,18 @@
 // swap this for a shared store (e.g. Redis / Upstash) with the same interface.
 
 const buckets = new Map();
+let lastSweep = 0;
+
+// Drops expired buckets at most once a minute, so memory doesn't grow with every IP ever seen.
+function sweep(now) {
+  if (now - lastSweep < 60 * 1000) return;
+  lastSweep = now;
+  for (const [key, b] of buckets) if (now > b.resetAt) buckets.delete(key);
+}
 
 export function rateLimit(key, { limit = 5, windowMs = 10 * 60 * 1000 } = {}) {
   const now = Date.now();
+  sweep(now);
   const bucket = buckets.get(key);
 
   if (!bucket || now > bucket.resetAt) {

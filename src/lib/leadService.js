@@ -19,8 +19,8 @@ export function toCsv(leads) {
   const cols = ["createdAt", "fullName", "phone", "clinicType", "city", "interestedIn", "budget", "status", "gclid", "utm_source", "utm_campaign", "utm_term", "crmSynced"];
   const esc = (v) => {
     const s = v == null ? "" : String(v);
-    // Quote every cell; neutralise spreadsheet formula injection (=, +, -, @)
-    const safe = /^[=+\-@]/.test(s) ? `'${s}` : s;
+    // Quote every cell; neutralise spreadsheet formula injection (=, +, -, @, tab, carriage return)
+    const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
     return `"${safe.replace(/"/g, '""')}"`;
   };
   const rows = leads.map((l) =>

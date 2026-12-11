@@ -2,7 +2,7 @@ import { after } from "next/server";
 import { z } from "zod";
 import { connectDB } from "@/lib/db";
 import Lead from "@/lib/models/Lead";
-import { leadSchema, attributionSchema } from "@/lib/leadSchema";
+import { leadSchema, attributionSchema, LEAD_STATUSES } from "@/lib/leadSchema";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import { syncLeadToCRM, toCsv } from "@/lib/leadService";
 import { isAdmin } from "@/lib/auth";
@@ -73,7 +73,8 @@ export async function GET(request) {
   }
   const { searchParams } = new URL(request.url);
   const status = searchParams.get("status");
-  const filter = status && status !== "all" ? { status } : {};
+  // Only the known statuses reach the query; anything else means "all"
+  const filter = LEAD_STATUSES.includes(status) ? { status } : {};
 
   await connectDB();
   const leads = await Lead.find(filter).sort({ createdAt: -1 }).limit(5000).lean();
