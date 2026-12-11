@@ -41,7 +41,7 @@ export default function MobileMenu({ links, cta, phone, phoneHref }) {
         aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
-        className="grid size-10 place-items-center rounded-full border border-carbon/15 text-carbon transition-colors hover:border-carbon/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+        className="grid size-10 place-items-center rounded-full border border-white/20 text-white transition-colors hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime group-data-[solid=true]:border-carbon/15 group-data-[solid=true]:text-carbon group-data-[solid=true]:hover:border-carbon/40 group-data-[solid=true]:focus-visible:outline-forest"
       >
         {/* Three bars that fold into a cross */}
         <span aria-hidden="true" className="relative block h-3 w-[18px]">
@@ -68,32 +68,32 @@ export default function MobileMenu({ links, cta, phone, phoneHref }) {
       <div
         aria-hidden="true"
         onClick={close}
-        className={`absolute inset-x-0 top-full h-dvh bg-carbon/25 transition-opacity duration-300 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`absolute inset-x-0 top-full h-dvh bg-carbon/40 transition-opacity duration-300 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
 
       <div
         id="mobile-menu"
         inert={!open}
-        className={`absolute inset-x-0 top-full border-b border-carbon/8 bg-white shadow-[0_24px_40px_-24px_rgb(21_32_27/0.35)] transition-[opacity,translate] duration-300 ease-[var(--ease-out-expo)] motion-reduce:transition-none ${
+        className={`absolute inset-x-0 top-full border-b border-white/8 bg-forest-deep shadow-[0_24px_40px_-24px_rgb(0_0_0/0.5)] group-data-[solid=true]:border-carbon/8 group-data-[solid=true]:bg-white group-data-[solid=true]:shadow-[0_24px_40px_-24px_rgb(21_32_27/0.35)] transition-[opacity,translate] duration-300 ease-[var(--ease-out-expo)] motion-reduce:transition-none ${
           open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
         }`}
       >
         <nav aria-label="Mobile" className="mx-auto w-full max-w-page px-5 pb-6 pt-2 sm:px-8">
           <ul>
             {links.map((l) => (
-              <li key={l.href} className="border-b border-carbon/8">
-                <Link href={l.href} onClick={close} className="flex items-center justify-between py-4 text-[1.125rem] font-semibold text-carbon">
+              <li key={l.href} className="border-b border-forest-line group-data-[solid=true]:border-carbon/8">
+                <Link href={l.href} onClick={close} className="flex items-center justify-between py-4 text-[1.125rem] font-semibold tracking-[-0.01em] text-white group-data-[solid=true]:text-carbon">
                   {l.label}
-                  <Icon name="arrowRight" size={18} strokeWidth={1.6} className="text-carbon-3" />
+                  <Icon name="arrowRight" size={18} strokeWidth={1.6} className="text-forest-ink group-data-[solid=true]:text-carbon-3" />
                 </Link>
               </li>
             ))}
           </ul>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/#audit" onClick={close} className="w-full justify-between py-3.5! sm:w-auto">
+            <ButtonLink href="/#audit" onClick={close} variant="onDark" className="w-full justify-between py-3.5! sm:w-auto group-data-[solid=true]:bg-forest group-data-[solid=true]:text-white group-data-[solid=true]:hover:bg-forest-deep">
               {cta}
             </ButtonLink>
-            <a href={phoneHref} className="flex items-center justify-center gap-2 rounded-full border border-carbon/20 px-5 py-3.5 font-semibold text-carbon">
+            <a href={phoneHref} className="flex items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3.5 font-semibold text-white transition-colors hover:border-white group-data-[solid=true]:border-carbon/20 group-data-[solid=true]:text-carbon group-data-[solid=true]:hover:border-carbon">
               <Icon name="phone" size={17} strokeWidth={1.6} />
               <span className="tnum">{phone}</span>
             </a>

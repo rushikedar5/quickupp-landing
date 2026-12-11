@@ -38,7 +38,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <Header />
+      <Header overHero />
       <main id="main">
         <Hero />
         <TrustBar />

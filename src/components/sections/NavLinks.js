@@ -46,8 +46,8 @@ export default function NavLinks({ links }) {
             key={l.href}
             href={l.href}
             aria-current={on ? "location" : undefined}
-            className={`relative py-1 text-[0.9375rem] font-medium transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:rounded-full after:bg-forest after:transition-transform after:duration-300 after:ease-[var(--ease-out-expo)] hover:text-carbon hover:after:scale-x-100 focus-visible:after:scale-x-100 ${
-              on ? "text-carbon after:scale-x-100" : "text-carbon-2 after:scale-x-0"
+            className={`relative py-1 text-[0.9375rem] font-medium transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:rounded-full after:bg-lime group-data-[solid=true]:after:bg-forest after:transition-transform after:duration-300 after:ease-[var(--ease-out-expo)] hover:text-white group-data-[solid=true]:hover:text-carbon hover:after:scale-x-100 focus-visible:after:scale-x-100 ${
+              on ? "text-white group-data-[solid=true]:text-carbon after:scale-x-100" : "text-forest-ink group-data-[solid=true]:text-carbon-2 after:scale-x-0"
             }`}
           >
             {l.label}

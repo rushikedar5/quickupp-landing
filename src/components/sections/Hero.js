@@ -3,7 +3,7 @@ import { ButtonLink } from "../ui/Button";
 import { Container } from "../ui/Section";
 import Icon from "../ui/Icon";
 import { exampleJourney, hero, primaryCta, secondaryCta } from "@/content/site";
-import { photos } from "@/content/photos";
+import { backgrounds, photos } from "@/content/photos";
 
 // Right side of the hero: a real consultation photo, with two floating example cards that
 // tell the story in brief: an enquiry arrives, and it becomes a booking.
@@ -27,17 +27,17 @@ function HeroVisual() {
 
       {/* Enquiry arrives: overlaps the photo's top-left edge */}
       <div
-        className="beat tile absolute -left-2 top-5 w-[13rem] rounded-2xl bg-lime p-3 text-forest-deep shadow-[0_18px_40px_-20px_rgb(22_46_39/0.6)] sm:-left-8 sm:top-10 sm:w-[18.5rem] sm:p-4"
+        className="beat tile absolute -left-2 top-5 w-[13rem] rounded-2xl bg-forest-2 p-3 text-white ring-1 ring-forest-line shadow-[0_18px_40px_-20px_rgb(0_0_0/0.55)] sm:-left-8 sm:top-10 sm:w-[18.5rem] sm:p-4"
         style={{ "--d": "450ms" }}
       >
-        <p className="tnum text-[0.6875rem] font-semibold text-forest-deep/70">{c.when} · just now</p>
+        <p className="tnum flex items-center gap-1.5 text-[0.6875rem] font-semibold text-forest-ink"><span aria-hidden="true" className="size-1.5 rounded-full bg-lime" />{c.when} · just now</p>
         <div className="mt-2 flex items-start gap-2.5">
-          <span className="tile-ring grid size-8 shrink-0 place-items-center rounded-full bg-forest text-lime">
+          <span className="tile-ring grid size-8 shrink-0 place-items-center rounded-full bg-lime text-forest-deep">
             <Icon name="phone" size={14} strokeWidth={2} />
           </span>
           <span className="min-w-0">
             <span className="block text-[0.8125rem] font-bold leading-snug sm:text-[0.875rem]">{c.alert}</span>
-            <span className="mt-0.5 hidden text-[0.6875rem] text-forest-deep/75 sm:block">{c.alertMeta}</span>
+            <span className="mt-0.5 hidden text-[0.6875rem] text-forest-ink sm:block">{c.alertMeta}</span>
           </span>
         </div>
       </div>
@@ -59,7 +59,7 @@ function HeroVisual() {
         </div>
       </div>
 
-      <figcaption className="mt-3 text-[0.6875rem] text-carbon-3 sm:text-right">{exampleJourney.record.note}</figcaption>
+      <figcaption className="mt-3 text-[0.6875rem] text-forest-ink/80 sm:text-right">{exampleJourney.record.note}</figcaption>
     </figure>
   );
 }
@@ -74,32 +74,49 @@ function emphasise(text, phrases, render) {
 
 export default function Hero() {
   return (
-    <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden bg-ground">
+    <section id="home" aria-labelledby="hero-title" className="on-forest relative isolate overflow-hidden bg-forest-deep text-white">
+      {/* Background: the hospital corridor, tinted into the forest colour and softened with a light
+          blur so it reads as a place, not as stray lines. It stays dark behind the copy and opens up
+          on the right, where the photo tile sits. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <Image
+          src={backgrounds.hero.src}
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          placeholder="blur"
+          className="scale-110 object-cover object-[center_40%] mix-blend-luminosity blur-[3px]"
+          style={{ opacity: backgrounds.hero.opacity }}
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(22_46_39/0.7)_0%,rgb(22_46_39/0.88)_45%,var(--color-forest-deep)_100%)] lg:bg-[linear-gradient(to_right,var(--color-forest-deep)_0%,rgb(22_46_39/0.92)_30%,rgb(22_46_39/0.55)_55%,rgb(22_46_39/0.2)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-forest-deep to-transparent" />
+      </div>
       <Container className="relative grid items-center gap-12 pb-24 pt-14 md:gap-14 md:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-12 lg:gap-y-0 lg:pb-28 lg:pt-24 xl:gap-x-16">
         <div>
           <h1 id="hero-title" className="max-w-[16ch] text-[2.5rem] font-bold leading-[1.06] tracking-[-0.035em] sm:text-[3.25rem] lg:text-[3.125rem] xl:text-[3.75rem]">
             {emphasise(hero.title, hero.titleHighlight, (t, i) => (
-              <span key={i} className="box-decoration-clone bg-[linear-gradient(transparent_60%,var(--color-lime)_60%,var(--color-lime)_90%,transparent_90%)] px-1 -mx-1">
+              <span key={i} className="text-lime">
                 {t}
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-carbon-2 md:text-lg">
+          <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-forest-ink md:text-lg">
             {emphasise(hero.lead, hero.leadHighlights, (t, i) => (
-              <strong key={i} className="font-semibold text-carbon">
+              <strong key={i} className="font-semibold text-white">
                 {t}
               </strong>
             ))}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <ButtonLink href="#audit" className="w-full py-4 sm:w-auto lg:px-5! lg:text-[0.875rem]!">
+            <ButtonLink href="#audit" variant="onDark" className="w-full py-4 sm:w-auto lg:px-5! lg:text-[0.875rem]!">
               {primaryCta}
             </ButtonLink>
             <ButtonLink
               href="#audit"
-              variant="secondary"
+              variant="ghostLight"
               arrow={false}
-              className="w-full border-carbon/20 bg-transparent py-4 hover:bg-white sm:w-auto lg:px-5! lg:text-[0.875rem]!"
+              className="w-full py-4 hover:bg-white/10 sm:w-auto lg:px-5! lg:text-[0.875rem]!"
             >
               {secondaryCta}
             </ButtonLink>
@@ -109,10 +126,11 @@ export default function Hero() {
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <HeroVisual />
         </div>
-        <p className="max-w-xl border-t lg:col-start-1 lg:row-start-2 lg:mt-10 lg:self-start border-carbon/10 pt-5 text-[0.875rem] leading-relaxed text-carbon-3">
-            <span className="font-semibold text-carbon">Your {hero.positioning.toLowerCase()}: {hero.proof.map((p) => `${p.figure} ${p.label.toLowerCase()}`).join(", ")}.</span> {hero.trustLine}
+        <p className="max-w-xl border-t lg:col-start-1 lg:row-start-2 lg:mt-10 lg:self-start border-forest-line pt-5 text-[0.875rem] leading-relaxed text-forest-ink">
+            <span className="font-semibold text-white">Your {hero.positioning.toLowerCase()}: {hero.proof.map((p) => `${p.figure} ${p.label.toLowerCase()}`).join(", ")}.</span> {hero.trustLine}
           </p>
       </Container>
+      <div aria-hidden="true" className="hatch absolute inset-x-0 bottom-0 h-7" />
     </section>
   );
 }

@@ -27,6 +27,8 @@ export const photos = {
 // Section backgrounds: shown faint under the forest bands, so they set the scene without competing with text.
 export const backgrounds = {
   services: { src: bgWard, opacity: 0.16, credit: "Irshad Pathan, unsplash.com" },
+  // Behind the dark hero: the corridor blended into forest-deep, kept low so the copy stays crisp.
+  hero: { src: heroCorridor, opacity: 0.6, credit: "Tasha Kostyuk, unsplash.com/photos/Pk-KuizxQv8" },
   audit: { src: heroCorridor, opacity: 0.2, credit: "Tasha Kostyuk, unsplash.com/photos/Pk-KuizxQv8" },
 };
 

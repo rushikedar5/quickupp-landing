@@ -16,6 +16,7 @@ const variants = {
   secondary: "border border-carbon/25 bg-white text-carbon hover:border-carbon",
   onDark: "bg-lime text-forest-deep hover:bg-lime-deep",
   ghostLight: "border border-white/30 text-white hover:border-white",
+  light: "bg-white text-forest-deep hover:bg-lime",
 };
 
 export function buttonClass(variant = "primary", className = "") {
