@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import Icon from "../ui/Icon";
 import { leaveAdmin } from "@/lib/adminTab";
 
-export default function LogoutButton({ className = "rounded-full px-3 py-2" }) {
+export default function LogoutButton({ className = "rounded-full px-3 py-2", labelClassName = "" }) {
   const router = useRouter();
   async function logout() {
     await fetch("/api/admin/session", { method: "DELETE" });
@@ -17,9 +17,10 @@ export default function LogoutButton({ className = "rounded-full px-3 py-2" }) {
     <button
       type="button"
       onClick={logout}
-      className={`flex items-center gap-2 ${className} text-[0.875rem] font-semibold text-carbon-2 transition-colors hover:bg-ground hover:text-carbon`}
+      className={`flex items-center gap-2 ${className} text-[0.875rem] font-semibold text-forest-ink transition-colors hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime`}
     >
-      <Icon name="logout" size={17} /> Sign out
+      <Icon name="logout" size={17} className="shrink-0" />
+      <span className={labelClassName}>Sign out</span>
     </button>
   );
 }

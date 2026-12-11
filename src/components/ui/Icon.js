@@ -18,6 +18,12 @@ const paths = {
   chevronDown: <path d="m6 9 6 6 6-6" />,
   logout: <><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" /><path d="m10 16-4-4 4-4M6 12h10" /></>,
   download: <><path d="M12 4v11m0 0 4-4m-4 4-4-4" /><path d="M5 19h14" /></>,
+  panelClose: <><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /><path d="m16.5 9.5-2.5 2.5 2.5 2.5" /></>,
+  panelOpen: <><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /><path d="m14 9.5 2.5 2.5-2.5 2.5" /></>,
+  pen: <><path d="M4 20h4.5L19 9.5a2.1 2.1 0 0 0-3-3L5.5 17 4 20z" /><path d="m14.5 8 3 3" /></>,
+  arrowUp: <path d="M12 19V5m0 0-5.5 5.5M12 5l5.5 5.5" />,
+  arrowDown: <path d="M12 5v14m0 0-5.5-5.5M12 19l5.5-5.5" />,
+  trash: <><path d="M4 7h16M9.5 7V4.5h5V7" /><path d="m6.5 7 .8 12.5h9.4L17.5 7" /></>,
 };
 
 export default function Icon({ name, size = 24, strokeWidth = 1.8, className = "", ...rest }) {

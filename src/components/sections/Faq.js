@@ -1,10 +1,11 @@
 import Icon from "../ui/Icon";
 import { ButtonLink } from "../ui/Button";
 import { Section, SectionTitle } from "../ui/Section";
-import { faqs, secondaryCta } from "@/content/site";
+import { getContent } from "@/lib/content";
 
 // Native <details>/<summary>: keyboard accessible and works without JavaScript.
-export default function Faq() {
+export default async function Faq() {
+  const { faqs, secondaryCta } = await getContent();
   return (
     <Section id="faqs" aria-labelledby="faq-title">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">

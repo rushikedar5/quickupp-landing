@@ -3,7 +3,7 @@ import Header from "./sections/Header";
 import Footer from "./sections/Footer";
 import { Container } from "./ui/Section";
 import LegalToc from "./LegalToc";
-import { company } from "@/content/site";
+import { getContent } from "@/lib/content";
 
 const pages = [
   { href: "/privacy-policy", label: "Privacy policy" },
@@ -33,7 +33,8 @@ function withAnchors(html) {
 
 // Shared layout for Privacy Policy, Terms and Cookie Policy.
 // `doc.html` comes from src/content/legal.js, generated from the task document (trusted, static content).
-export default function LegalPage({ title, doc, path }) {
+export default async function LegalPage({ title, doc, path }) {
+  const { company } = await getContent();
   const { html, toc } = withAnchors(doc.html);
   return (
     <>

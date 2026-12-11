@@ -8,7 +8,6 @@ import Icon from "../ui/Icon";
 import { Button } from "../ui/Button";
 import { leadSchema, CLINIC_TYPES, INTERESTS, BUDGETS, LIMITS, sanitize } from "@/lib/leadSchema";
 import { getAttribution, trackLeadConversion } from "@/lib/tracking";
-import { company, leadSection } from "@/content/site";
 
 const inputCls =
   "w-full rounded-xl border bg-ground px-3.5 py-2.5 text-base text-carbon placeholder:text-carbon-3/70 outline-none transition-[border-color,box-shadow,background-color] hover:border-carbon/20 focus:border-forest focus:bg-white focus:shadow-[0_0_0_3px_rgb(197_242_29/0.45)] aria-[invalid=true]:border-danger sm:text-[0.9375rem]";
@@ -167,7 +166,8 @@ function ChoiceField({ name, legend, options, register, error, value, onPick }) 
   );
 }
 
-export default function LeadForm() {
+// Copy and contact details come from the server (editable in /admin/content).
+export default function LeadForm({ phone, phoneHref, title, lead, submit }) {
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [formError, setFormError] = useState("");
   const successRef = useRef(null);
@@ -217,7 +217,7 @@ export default function LeadForm() {
       setFormError(json.message || "Something went wrong. Please try again.");
       setStatus("error");
     } catch {
-      setFormError(`We couldn't reach our server. Check your connection, or call us on ${company.phone}.`);
+      setFormError(`We couldn't reach our server. Check your connection, or call us on ${phone}.`);
       setStatus("error");
     }
   }
@@ -235,8 +235,8 @@ export default function LeadForm() {
         </p>
         <p className="text-carbon-2">
           Need to talk sooner? Call{" "}
-          <a href={company.phoneHref} className="tnum font-semibold text-forest underline">
-            {company.phone}
+          <a href={phoneHref} className="tnum font-semibold text-forest underline">
+            {phone}
           </a>
           .
         </p>
@@ -250,9 +250,9 @@ export default function LeadForm() {
     <form onSubmit={handleSubmit(onSubmit)} noValidate aria-labelledby="form-title" className="flex flex-col gap-4 sm:gap-5">
       <div>
         <h3 id="form-title" className="text-[1.25rem] font-bold leading-tight tracking-[-0.02em] md:text-[1.375rem]">
-          {leadSection.formTitle}
+          {title}
         </h3>
-        <p className="mt-1.5 hidden text-[0.875rem] leading-relaxed text-carbon-3 sm:block">{leadSection.formLead}</p>
+        <p className="mt-1.5 hidden text-[0.875rem] leading-relaxed text-carbon-3 sm:block">{lead}</p>
       </div>
 
       <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-x-3">
@@ -325,7 +325,7 @@ export default function LeadForm() {
       )}
 
       <Button type="submit" disabled={submitting} className="mt-1 w-full py-3.5!">
-        {submitting ? "Sending your request…" : leadSection.submit}
+        {submitting ? "Sending your request…" : submit}
       </Button>
 
       <p className="-mt-1 text-[0.75rem] leading-relaxed text-carbon-3">

@@ -39,8 +39,12 @@ function LogoPicker({ id, current, onPicked }) {
         <span className="font-semibold text-forest underline decoration-forest/30 underline-offset-4 group-hover:decoration-forest">
           {current ? "Replace logo" : "Choose logo"}
         </span>
-        <br />
-        PNG, SVG, JPG or WebP, under 512 KB
+        {!current && (
+          <>
+            <br />
+            PNG, SVG, JPG or WebP, under 512 KB
+          </>
+        )}
       </span>
       <input
         id={id}
@@ -70,7 +74,7 @@ function AddClient() {
     return res;
   }, null);
   return (
-    <form ref={formRef} action={action} className="rounded-[22px] bg-white p-6">
+    <form ref={formRef} action={action} className="rounded-[22px] rounded-tr-[48px] bg-white p-6 sm:p-7">
       <h2 className="text-[1.125rem] font-bold tracking-[-0.02em]">Add a client</h2>
       <div className="mt-5 grid gap-5 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-end">
         <div>
@@ -118,21 +122,26 @@ function ClientRow({ c, first, last }) {
   const run = (fn) => startTransition(async () => void (await fn()));
 
   return (
-    <li className={`rounded-[18px] bg-white p-4 transition-opacity sm:p-5 ${c.visible ? "" : "opacity-60"} ${busy ? "pointer-events-none opacity-50" : ""}`}>
+    <li className={`rounded-[22px] bg-white p-4 transition-opacity sm:px-5 ${c.visible ? "" : "opacity-60"} ${busy ? "pointer-events-none opacity-50" : ""}`}>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
-        <form action={action} onChange={() => setDirty(true)} className="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row sm:items-center">
+        <form action={action} onChange={() => setDirty(true)} className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
           <LogoPicker id={`logo-${c.id}`} current={c.logo} />
           <div className="min-w-0 flex-1">
-            <label htmlFor={`name-${c.id}`} className="sr-only">
-              Client name
-            </label>
-            <input id={`name-${c.id}`} name="name" defaultValue={c.name} required maxLength={80} className={`${field} font-semibold`} />
-          </div>
-          <div className="flex items-center gap-3">
-            <Button type="submit" variant={dirty ? "primary" : "secondary"} disabled={!dirty || saving} arrow={false} className="px-4! py-2.5! text-[0.8125rem]!">
-              {saving ? "Saving…" : "Save"}
-            </Button>
-            <Notice state={state} />
+            {/* Name and Save share one line at every width */}
+            <div className="flex items-center gap-2">
+              <label htmlFor={`name-${c.id}`} className="sr-only">
+                Client name
+              </label>
+              <input id={`name-${c.id}`} name="name" defaultValue={c.name} required maxLength={80} className={`${field} min-w-0 font-semibold`} />
+              <Button type="submit" variant={dirty ? "primary" : "secondary"} disabled={!dirty || saving} arrow={false} className="shrink-0 px-4! py-2.5! text-[0.8125rem]!">
+                {saving ? "Saving…" : "Save"}
+              </Button>
+            </div>
+            {state?.message && (
+              <div className="mt-1.5">
+                <Notice state={state} />
+              </div>
+            )}
           </div>
         </form>
 

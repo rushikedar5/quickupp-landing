@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Admin sidebar collapsed to icons (set on <html> by the admin layout, before paint) */
+@custom-variant collapsed (:root[data-sidebar="collapsed"] &);
+
 @theme {
   /* Forest green + lime, on a light grey ground (from the approved reference) */
   --color-forest: #1e3d33;

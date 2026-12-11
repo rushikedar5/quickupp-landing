@@ -2,7 +2,8 @@ import Image from "next/image";
 import { ButtonLink } from "../ui/Button";
 import { Container } from "../ui/Section";
 import Icon from "../ui/Icon";
-import { exampleJourney, hero, primaryCta, secondaryCta } from "@/content/site";
+import { exampleJourney } from "@/content/site";
+import { getContent } from "@/lib/content";
 import { backgrounds, photos } from "@/content/photos";
 
 // Right side of the hero: a real consultation photo, with two floating example cards that
@@ -72,7 +73,8 @@ function emphasise(text, phrases, render) {
   return text.split(re).map((part, i) => (list.includes(part) ? render(part, i) : part));
 }
 
-export default function Hero() {
+export default async function Hero() {
+  const { hero, primaryCta, secondaryCta } = await getContent();
   return (
     <section id="home" aria-labelledby="hero-title" className="on-forest relative isolate overflow-hidden bg-forest-deep text-white">
       {/* Background: the hospital corridor, tinted into the forest colour and softened with a light

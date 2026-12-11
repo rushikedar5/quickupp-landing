@@ -2,10 +2,11 @@ import Image from "next/image";
 import { Section, SectionTitle } from "../ui/Section";
 import AuditBadge from "../ui/AuditBadge";
 import Node from "../ui/Node";
-import { whyUs } from "@/content/site";
+import { getContent } from "@/lib/content";
 import { photos } from "@/content/photos";
 
-export default function WhyUs() {
+export default async function WhyUs() {
+  const { whyUs } = await getContent();
   return (
     <Section aria-labelledby="why-title">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">

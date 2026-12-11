@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import "@fontsource-variable/manrope";
 import "./globals.css";
 import { GoogleTagManager } from "@next/third-parties/google";
@@ -35,7 +36,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" data-scroll-behavior="smooth">
+    <html lang="en-IN" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Google Consent Mode v2 defaults: must run before GTM loads */}
         <script dangerouslySetInnerHTML={{ __html: consentDefaultsScript }} />
@@ -43,10 +44,13 @@ export default function RootLayout({ children }) {
       {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <body>
         {children}
-        <RouteScrollTop />
-        <AdminTabLock />
-        <AttributionCapture />
-        <CookieConsent />
+        {/* These read the URL, which only exists at request time; Suspense keeps every route prerenderable */}
+        <Suspense fallback={null}>
+          <RouteScrollTop />
+          <AdminTabLock />
+          <AttributionCapture />
+          <CookieConsent />
+        </Suspense>
       </body>
     </html>
   );

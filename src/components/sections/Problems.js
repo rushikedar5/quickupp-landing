@@ -1,6 +1,6 @@
 import { ButtonLink } from "../ui/Button";
 import { Section, SectionTitle } from "../ui/Section";
-import { problems } from "@/content/site";
+import { getContent } from "@/lib/content";
 
 function Cross() {
   return (
@@ -27,7 +27,8 @@ function Highlight({ text, phrase }) {
   );
 }
 
-export default function Problems() {
+export default async function Problems() {
+  const { problems } = await getContent();
   return (
     <Section tone="ground" aria-labelledby="problems-title">
       {/* Question on the left (sticky on desktop), the problems on the right, the answer full width below */}

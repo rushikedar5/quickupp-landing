@@ -37,6 +37,11 @@ export function ButtonLink({ href, variant = "primary", arrow = true, className 
   return <Link href={href} className={cls} {...rest}>{inner}</Link>;
 }
 
-export function Button({ variant = "primary", className = "", children, ...rest }) {
-  return <button className={buttonClass(variant, className)} {...rest}>{children}</button>;
+export function Button({ variant = "primary", arrow = false, className = "", children, ...rest }) {
+  return (
+    <button className={buttonClass(variant, className)} {...rest}>
+      {children}
+      {arrow && <Arrow />}
+    </button>
+  );
 }

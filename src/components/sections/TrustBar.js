@@ -1,9 +1,10 @@
 import { Container } from "../ui/Section";
 import Node from "../ui/Node";
 import CountUp from "../motion/CountUp";
-import { trustStats } from "@/content/site";
+import { getContent } from "@/lib/content";
 
-export default function TrustBar() {
+export default async function TrustBar() {
+  const { trustStats } = await getContent();
   return (
     <section aria-label="Key facts" className="border-y border-carbon/8 bg-white py-14 md:py-16">
       <Container>

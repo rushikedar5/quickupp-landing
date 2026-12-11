@@ -12,10 +12,10 @@ import Faq from "@/components/sections/Faq";
 import FinalCta from "@/components/sections/FinalCta";
 import Footer from "@/components/sections/Footer";
 import RevealObserver from "@/components/motion/RevealObserver";
-import { company, faqs } from "@/content/site";
+import { getContent } from "@/lib/content";
 
 // Structured data: lets Google show the FAQs and business details in search results
-const jsonLd = [
+const structuredData = ({ company, faqs }) => [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -34,7 +34,8 @@ const jsonLd = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const jsonLd = structuredData(await getContent());
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />

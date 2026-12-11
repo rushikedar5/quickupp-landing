@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { Section, SectionTitle } from "../ui/Section";
 import Node from "../ui/Node";
-import { specialities } from "@/content/site";
+import { getContent } from "@/lib/content";
 import { specialityPhotos } from "@/content/photos";
 
 // One photo card per speciality, so a clinic owner can spot their own kind of practice at a glance.
-export default function Specialities() {
+export default async function Specialities() {
+  const { specialities } = await getContent();
   return (
     <Section aria-labelledby="specialities-title">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-20">

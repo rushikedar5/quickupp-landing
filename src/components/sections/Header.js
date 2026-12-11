@@ -6,7 +6,8 @@ import { Container } from "../ui/Section";
 import NavLinks from "./NavLinks";
 import MobileMenu from "./MobileMenu";
 import StickyHeader from "./StickyHeader";
-import { company, secondaryCta } from "@/content/site";
+import { company } from "@/content/site";
+import { getContent } from "@/lib/content";
 
 const links = [
   { href: "/#services", label: "Services" },
@@ -23,7 +24,7 @@ function Mark() {
 
 // `link={false}` renders the brand without a link (used inside the admin panel, which shouldn't navigate away).
 // `adaptive` follows the sticky header: white over the dark hero, carbon once the header turns light.
-export function Logo({ dark = false, adaptive = false, link = true }) {
+export function Logo({ dark = false, adaptive = false, link = true, nameClassName = "" }) {
   const tone = adaptive
     ? "text-white transition-colors duration-300 group-data-[solid=true]:text-carbon"
     : dark
@@ -32,7 +33,7 @@ export function Logo({ dark = false, adaptive = false, link = true }) {
   const inner = (
     <>
       <Mark />
-      <span className={`whitespace-nowrap text-[1.1875rem] font-bold tracking-[-0.02em] ${tone}`}>{company.name}</span>
+      <span className={`whitespace-nowrap text-[1.1875rem] font-bold tracking-[-0.02em] ${tone} ${nameClassName}`}>{company.name}</span>
     </>
   );
   if (!link) return <span className="flex items-center gap-2.5">{inner}</span>;
@@ -43,7 +44,9 @@ export function Logo({ dark = false, adaptive = false, link = true }) {
   );
 }
 
-export default function Header({ overHero = false }) {
+export default async function Header({ overHero = false }) {
+  // The brand name stays in code; phone and button text are editable in /admin/content
+  const { company: contact, secondaryCta } = await getContent();
   return (
     <>
       <StickyHeader overHero={overHero}>
@@ -54,7 +57,7 @@ export default function Header({ overHero = false }) {
           <Logo adaptive />
           <NavLinks links={links} />
           <div className="flex items-center gap-4">
-            <MobileMenu links={links} cta={secondaryCta} phone={company.phone} phoneHref={company.phoneHref} />
+            <MobileMenu links={links} cta={secondaryCta} phone={contact.phone} phoneHref={contact.phoneHref} />
             <div className="hidden lg:block">
               <ButtonLink href="/#audit" variant="light" className="py-3! group-data-[solid=true]:bg-forest group-data-[solid=true]:text-white group-data-[solid=true]:hover:bg-forest-deep">{secondaryCta}</ButtonLink>
             </div>

@@ -1,7 +1,7 @@
 import Icon from "../ui/Icon";
 import { ButtonLink } from "../ui/Button";
 import { Section, SectionHeader } from "../ui/Section";
-import { solutions } from "@/content/site";
+import { getContent } from "@/lib/content";
 import { backgrounds } from "@/content/photos";
 
 // Six services on the forest band. All cards are dark; the one you point at turns lime
@@ -20,7 +20,8 @@ function Service({ s, i }) {
   );
 }
 
-export default function Solutions() {
+export default async function Solutions() {
+  const { solutions } = await getContent();
   return (
     <Section id="services" tone="forest" bg={backgrounds.services} aria-labelledby="services-title">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">

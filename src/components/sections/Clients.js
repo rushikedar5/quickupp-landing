@@ -3,10 +3,11 @@ import { Section, SectionTitle } from "../ui/Section";
 import Node from "../ui/Node";
 import Marquee from "../ui/Marquee";
 import Image from "next/image";
-import { clients, primaryCta } from "@/content/site";
+import { getContent } from "@/lib/content";
 import { getPublicClients } from "@/lib/clients";
 
 export default async function Clients() {
+  const { clients, primaryCta } = await getContent();
   // Managed from /admin/clients; falls back to the starter list if the database is unavailable
   const { items: logos } = await getPublicClients();
   return (

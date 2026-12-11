@@ -2,9 +2,10 @@ import Link from "next/link";
 import { Container } from "../ui/Section";
 import { Logo } from "./Header";
 import CookieSettingsButton from "../CookieSettingsButton";
-import { company } from "@/content/site";
+import { getContent } from "@/lib/content";
 
-export default function Footer() {
+export default async function Footer() {
+  const { company } = await getContent();
   const link = "transition-colors hover:text-white";
   return (
     <footer className="on-forest bg-forest-deep pb-10 pt-16 text-white/70">

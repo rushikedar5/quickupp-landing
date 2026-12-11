@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { io } from "next/cache";
 
 // Minimal admin auth: one password from the environment, and a signed, httpOnly
 // session cookie. No user table needed for a single-team lead dashboard.
@@ -57,5 +58,7 @@ export const sessionCookieOptions = {
 
 export async function isAdmin() {
   const store = await cookies();
+  // The session check reads the clock; keep it (and everything after it) at request time
+  await io();
   return verifySessionToken(store.get(SESSION_COOKIE)?.value);
 }

@@ -1,9 +1,10 @@
 import { ButtonLink } from "../ui/Button";
 import { Container } from "../ui/Section";
 import AuditBadge from "../ui/AuditBadge";
-import { finalCta } from "@/content/site";
+import { getContent } from "@/lib/content";
 
-export default function FinalCta() {
+export default async function FinalCta() {
+  const { finalCta } = await getContent();
   return (
     <section aria-labelledby="final-title" className="bg-white pb-20 md:pb-28">
       <Container>
